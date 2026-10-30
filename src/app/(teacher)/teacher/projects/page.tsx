@@ -75,32 +75,68 @@ export default async function TeacherProjectsPage({
     query = query.eq('status', statusFilter as ProjectWorkStatus)
   }
 
-  // Ambil daftar profil siswa dan daftar project secara PARALEL (lebih cepat 2x lipat!)
-  const [{ data: studentProfiles }, { data: rawProjects }] = await Promise.all([
+  // Ambil daftar profil siswa, daftar project, dan anggota secara PARALEL
+  const [
+    { data: studentProfiles },
+    { data: rawProjects },
+    { data: rawMembers },
+  ] = await Promise.all([
     supabase
       .from('profiles')
       .select('*')
       .eq('role', 'student')
       .returns<Profile[]>(),
     query.returns<Project[]>(),
+    supabase
+      .from('project_members')
+      .select('project_id, user_id, member_role, invitation_status')
+      .eq('invitation_status', 'accepted'),
   ])
 
   const profileMap = new Map<string, Profile>()
   studentProfiles?.forEach((p) => profileMap.set(p.id, p))
 
+  const projectMembersMap = new Map<string, Profile[]>()
+  rawMembers?.forEach((m) => {
+    const prof = profileMap.get(m.user_id as string)
+    if (!prof) return
+    const list = projectMembersMap.get(m.project_id as string) ?? []
+    if (!list.some((item) => item.id === prof.id)) {
+      list.push(prof)
+    }
+    projectMembersMap.set(m.project_id as string, list)
+  })
+
   const uniqueClasses = CLASS_SUGGESTIONS
   const uniqueMajors = MAJOR_SUGGESTIONS
 
-  // Filter tambahan berdasarkan nama project / nama ketua / kelas / jurusan
+  // Filter tambahan berdasarkan nama project / nama ketua atau anggota / kelas / jurusan
   const filteredProjects = (rawProjects ?? []).filter((proj) => {
     const owner = profileMap.get(proj.owner_id)
-    if (classFilter && owner?.class_name !== classFilter) return false
-    if (majorFilter && owner?.major !== majorFilter) return false
+    const teamProfiles = projectMembersMap.get(proj.id) ?? (owner ? [owner] : [])
+
+    if (
+      classFilter &&
+      owner?.class_name !== classFilter &&
+      !teamProfiles.some((m) => m.class_name === classFilter)
+    ) {
+      return false
+    }
+    if (
+      majorFilter &&
+      owner?.major !== majorFilter &&
+      !teamProfiles.some((m) => m.major === majorFilter)
+    ) {
+      return false
+    }
     if (q) {
       const lowerQ = q.toLowerCase()
       const matchName = proj.name.toLowerCase().includes(lowerQ)
       const matchOwner = (owner?.full_name ?? '').toLowerCase().includes(lowerQ)
-      if (!matchName && !matchOwner) return false
+      const matchMember = teamProfiles.some((m) =>
+        m.full_name.toLowerCase().includes(lowerQ)
+      )
+      if (!matchName && !matchOwner && !matchMember) return false
     }
     return true
   })
@@ -245,7 +281,7 @@ export default async function TeacherProjectsPage({
                     Nama Project & Platform
                   </th>
                   <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    Ketua / Pembuat
+                    Ketua / Anggota Tim
                   </th>
                   <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Tipe
@@ -264,6 +300,9 @@ export default async function TeacherProjectsPage({
               <tbody className="divide-y divide-slate-100 bg-white">
                 {filteredProjects.map((project) => {
                   const owner = profileMap.get(project.owner_id)
+                  const otherMembers = (
+                    projectMembersMap.get(project.id) ?? []
+                  ).filter((m) => m.id !== project.owner_id)
                   const approvalMeta =
                     APPROVAL_STATUS_META[project.approval_status]
                   const workMeta = WORK_STATUS_META[project.status]
@@ -311,13 +350,25 @@ export default async function TeacherProjectsPage({
                         </div>
                       </td>
 
-                      <td className="px-5 py-4 whitespace-nowrap">
+                      <td className="px-5 py-4">
                         <div className="font-semibold text-slate-800">
                           {owner?.full_name ?? 'Siswa'}
                         </div>
                         <div className="text-xs text-slate-500">
                           {owner?.class_name || '-'} · {owner?.major || '-'}
                         </div>
+                        {otherMembers.length > 0 && (
+                          <div className="mt-1.5 flex flex-wrap gap-1">
+                            {otherMembers.map((member) => (
+                              <span
+                                key={member.id}
+                                className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700"
+                              >
+                                + {member.full_name}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </td>
 
                       <td className="px-5 py-4 whitespace-nowrap">
