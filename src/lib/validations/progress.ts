@@ -9,6 +9,7 @@ import {
 } from '@/lib/validations/auth'
 
 export const MAX_IMAGES_PER_PROGRESS = 6
+export const MAX_PROGRESS_DESCRIPTION_LENGTH = 4000
 
 export const createProgressSchema = z.object({
   project_id: z.string().uuid('ID project tidak valid.'),
@@ -23,6 +24,10 @@ export const createProgressSchema = z.object({
     .min(
       10,
       'Penjelasan perubahan yang telah dilakukan minimal 10 karakter.'
+    )
+    .max(
+      MAX_PROGRESS_DESCRIPTION_LENGTH,
+      `Penjelasan perubahan maksimal ${MAX_PROGRESS_DESCRIPTION_LENGTH.toLocaleString('id-ID')} karakter agar tetap ringkas dan mudah diperiksa guru.`
     ),
   status: z.enum(['planned', 'in_progress', 'completed', 'on_hold'], {
     message: 'Pilih status pengerjaan saat laporan dikirim.',

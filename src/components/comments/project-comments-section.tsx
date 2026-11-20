@@ -6,6 +6,7 @@ import {
   deleteCommentAction,
   type ProjectCommentItem,
 } from '@/lib/actions/comments'
+import { formatDateTimeWIB } from '@/lib/utils/date'
 import {
   AlertCircle,
   MessageSquare,
@@ -114,13 +115,7 @@ export function ProjectCommentsSection({
             const isTeacher = c.author?.role === 'teacher'
             const isAuthor = c.author_id === currentUserId
             const canDelete = isAuthor || currentUserRole === 'teacher'
-            const formattedDate = new Date(c.created_at).toLocaleString(
-              'id-ID',
-              {
-                dateStyle: 'medium',
-                timeStyle: 'short',
-              }
-            )
+            const formattedDate = formatDateTimeWIB(c.created_at)
 
             return (
               <div

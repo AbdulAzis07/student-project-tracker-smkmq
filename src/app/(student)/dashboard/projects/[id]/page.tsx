@@ -184,6 +184,19 @@ export default async function StudentProjectDetailPage({
     (r) => r.review_type === 'project_submission'
   )
 
+  // Peta catatan verifikasi/revisi terbaru untuk setiap laporan progres (reviews sudah urut terbaru)
+  const latestReviewNotes: Record<string, string> = {}
+  for (const rev of reviews) {
+    if (
+      rev.review_type === 'progress_update' &&
+      rev.progress_update_id &&
+      rev.note &&
+      !(rev.progress_update_id in latestReviewNotes)
+    ) {
+      latestReviewNotes[rev.progress_update_id] = rev.note
+    }
+  }
+
   const approvalMeta = APPROVAL_STATUS_META[project.approval_status]
   const workMeta = WORK_STATUS_META[project.status]
   const isApproved = project.approval_status === 'approved'
@@ -543,6 +556,7 @@ export default async function StudentProjectDetailPage({
                 items={timelineItems}
                 currentUserId={user.id}
                 isProjectOwner={isOwner}
+                latestReviewNotes={latestReviewNotes}
               />
             )}
           </div>

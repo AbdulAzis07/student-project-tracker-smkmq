@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import {
   FolderKanban,
+  RotateCcw,
   Search,
   Users,
   User,
@@ -254,6 +255,22 @@ export default async function TeacherProjectsPage({
             >
               Terapkan
             </button>
+            {(q ||
+              classFilter ||
+              majorFilter ||
+              typeFilter ||
+              platformFilter ||
+              approvalFilter ||
+              statusFilter) && (
+              <Link
+                href="/teacher/projects"
+                title="Reset semua filter"
+                className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors shrink-0"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                Reset
+              </Link>
+            )}
           </div>
         </div>
       </form>
@@ -315,7 +332,7 @@ export default async function TeacherProjectsPage({
                     >
                       <td className="px-5 py-4">
                         <Link
-                          href={`/teacher/projects/${project.id}`}
+                          href={`/teacher/projects/${project.id}?from=projects`}
                           className="font-bold text-slate-900 hover:text-[#23a455] transition-colors"
                         >
                           {project.name}
@@ -405,7 +422,7 @@ export default async function TeacherProjectsPage({
 
                       <td className="px-5 py-4 whitespace-nowrap text-right">
                         <Link
-                          href={`/teacher/projects/${project.id}`}
+                          href={`/teacher/projects/${project.id}?from=projects`}
                           className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#23a455] hover:text-[#23a455] transition-colors"
                         >
                           Detail

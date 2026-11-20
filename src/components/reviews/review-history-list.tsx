@@ -5,6 +5,7 @@ import {
   RotateCcw,
   XCircle,
 } from 'lucide-react'
+import { formatDateTimeWIB } from '@/lib/utils/date'
 import type { Profile, ProjectReview } from '@/types/database.types'
 
 export interface ReviewHistoryItem extends ProjectReview {
@@ -70,13 +71,7 @@ export function ReviewHistoryList({ reviews }: ReviewHistoryListProps) {
           {reviews.map((rev) => {
             const meta = decisionMeta[rev.decision]
             const Icon = meta.icon
-            const formattedDate = new Date(rev.created_at).toLocaleString(
-              'id-ID',
-              {
-                dateStyle: 'medium',
-                timeStyle: 'short',
-              }
-            )
+            const formattedDate = formatDateTimeWIB(rev.created_at)
 
             return (
               <div

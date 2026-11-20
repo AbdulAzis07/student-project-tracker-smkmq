@@ -33,14 +33,26 @@ import type {
 
 interface TeacherProjectDetailPageProps {
   params: Promise<{ id: string }>
+  searchParams: Promise<{ from?: string }>
 }
 
 export default async function TeacherProjectDetailPage({
   params,
+  searchParams,
 }: TeacherProjectDetailPageProps) {
   const { user } = await requireRole('teacher')
-  const { id } = await params
+  const [{ id }, query] = await Promise.all([params, searchParams])
   const adminSupabase = createAdminClient()
+
+  const backLinkMeta =
+    query.from === 'reviews'
+      ? { href: '/teacher/reviews', label: 'Kembali ke Verifikasi Progres' }
+      : query.from === 'approvals'
+        ? {
+            href: '/teacher/approvals',
+            label: 'Kembali ke Antrean Persetujuan Project',
+          }
+        : { href: '/teacher/projects', label: 'Kembali ke Semua Project' }
 
   const { data: project } = await adminSupabase
     .from('projects')
@@ -146,6 +158,18 @@ export default async function TeacherProjectDetailPage({
     (m) => m.invitation_status === 'declined'
   ).length
 
+  const latestReviewNotes: Record<string, string> = {}
+  for (const rev of reviews) {
+    if (
+      rev.review_type === 'progress_update' &&
+      rev.progress_update_id &&
+      rev.note &&
+      !(rev.progress_update_id in latestReviewNotes)
+    ) {
+      latestReviewNotes[rev.progress_update_id] = rev.note
+    }
+  }
+
   const approvalMeta = APPROVAL_STATUS_META[project.approval_status]
   const workMeta = WORK_STATUS_META[project.status]
   const { sourceUrl, cleanNotes } = unpackProjectNotes(project.notes)
@@ -155,11 +179,11 @@ export default async function TeacherProjectDetailPage({
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
         <div>
           <Link
-            href="/teacher/approvals"
+            href={backLinkMeta.href}
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#23a455] hover:underline mb-2"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Antrean Persetujuan Project
+            {backLinkMeta.label}
           </Link>
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
@@ -291,7 +315,11 @@ export default async function TeacherProjectDetailPage({
                 </p>
               </div>
             </div>
-            <ProgressTimeline items={timelineItems} isTeacher={true} />
+            <ProgressTimeline
+              items={timelineItems}
+              isTeacher={true}
+              latestReviewNotes={latestReviewNotes}
+            />
           </div>
 
           {/* Diskusi & Komentar Project */}

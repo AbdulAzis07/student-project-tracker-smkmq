@@ -28,9 +28,11 @@ export const progressUpdateReviewSchema = z
     project_id: z.string().uuid('ID project tidak valid.'),
     progress_id: z.string().uuid('ID laporan progres tidak valid.'),
     decision: z.enum(['approved', 'revision_requested'], {
-      message: 'Keputusan verifikasi tidak valid.',
+      message:
+        'Silakan pilih keputusan verifikasi terlebih dahulu (Setujui atau Minta Revisi).',
     }),
     note: z.string().trim().optional(),
+    expected_fingerprint: z.string().trim().optional(),
   })
   .superRefine((data, ctx) => {
     if (
@@ -45,3 +47,16 @@ export const progressUpdateReviewSchema = z
       })
     }
   })
+
+export const bulkApproveProgressSchema = z.object({
+  items: z
+    .array(
+      z.object({
+        progress_id: z.string().uuid('ID laporan tidak valid.'),
+        project_id: z.string().uuid('ID project tidak valid.'),
+        expected_fingerprint: z.string().trim().min(1),
+      })
+    )
+    .min(1, 'Tidak ada laporan yang dipilih untuk disetujui massal.')
+    .max(100, 'Maksimal 100 laporan dalam satu kali persetujuan massal.'),
+})

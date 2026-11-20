@@ -11,7 +11,10 @@ import {
   EVIDENCE_SIZE_ERROR_MESSAGE,
   EVIDENCE_TYPE_ERROR_MESSAGE,
 } from '@/lib/validations/auth'
-import { MAX_IMAGES_PER_PROGRESS } from '@/lib/validations/progress'
+import {
+  MAX_IMAGES_PER_PROGRESS,
+  MAX_PROGRESS_DESCRIPTION_LENGTH,
+} from '@/lib/validations/progress'
 import {
   ALLOWED_EVIDENCE_MIME_TYPES,
   MAX_EVIDENCE_FILE_SIZE_BYTES,
@@ -155,6 +158,9 @@ export function ProgressForm({
       }))
   )
   const [items, setItems] = useState<SelectedEvidenceItem[]>([])
+  const [descriptionLen, setDescriptionLen] = useState(
+    (initialProgress?.description ?? '').length
+  )
   const [serverError, setServerError] = useState<string | null>(null)
   const [isPending, startTransition] = useTransition()
 
@@ -387,32 +393,42 @@ export function ProgressForm({
             }
             className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
           >
-            <option value="in_progress">
-              Sedang Dikerjakan (in_progress)
-            </option>
-            <option value="completed">
-              Selesai Dikerjakan (completed)
-            </option>
-            <option value="on_hold">Ditunda Sementara (on_hold)</option>
-            <option value="planned">Masih Tahap Perencanaan (planned)</option>
+            <option value="in_progress">Sedang Dikerjakan</option>
+            <option value="completed">Selesai Dikerjakan</option>
+            <option value="on_hold">Ditunda Sementara</option>
+            <option value="planned">Masih Tahap Perencanaan</option>
           </select>
         </div>
 
         {/* 3. Deskripsi Perubahan */}
         <div>
-          <label
-            htmlFor="description"
-            className="block text-sm font-semibold text-slate-700"
-          >
-            3. Penjelasan Perubahan yang Telah Dilakukan{' '}
-            <span className="text-red-500">*</span>
-          </label>
+          <div className="flex items-center justify-between gap-2">
+            <label
+              htmlFor="description"
+              className="block text-sm font-semibold text-slate-700"
+            >
+              3. Penjelasan Perubahan yang Telah Dilakukan{' '}
+              <span className="text-red-500">*</span>
+            </label>
+            <span
+              className={`text-xs font-mono ${
+                descriptionLen > MAX_PROGRESS_DESCRIPTION_LENGTH * 0.9
+                  ? 'text-orange-600 font-bold'
+                  : 'text-slate-400'
+              }`}
+            >
+              {descriptionLen.toLocaleString('id-ID')} /{' '}
+              {MAX_PROGRESS_DESCRIPTION_LENGTH.toLocaleString('id-ID')} karakter
+            </span>
+          </div>
           <textarea
             id="description"
             name="description"
             rows={4}
             required
+            maxLength={MAX_PROGRESS_DESCRIPTION_LENGTH}
             defaultValue={initialProgress?.description ?? ''}
+            onChange={(e) => setDescriptionLen(e.target.value.length)}
             placeholder="Jelaskan fitur apa saja yang sudah dikerjakan, kendala yang dihadapi, atau hasil pengujian..."
             className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
           />

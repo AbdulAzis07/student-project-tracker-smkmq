@@ -10,6 +10,12 @@ import {
   updateProgressSchema,
   validateServerEvidenceFile,
 } from '@/lib/validations/progress'
+import {
+  computeProgressFingerprint,
+  packProgressDescription,
+  unpackProgressDescription,
+  type ProgressRevisionMeta,
+} from '@/lib/utils/progress-revision'
 import type {
   AllowedImageMimeType,
   Profile,
@@ -27,6 +33,9 @@ export interface TimelineEvidenceItem extends ProgressEvidence {
 }
 
 export interface TimelineProgressItem extends ProgressUpdate {
+  clean_description: string
+  revision_meta: ProgressRevisionMeta | null
+  fingerprint: string
   submitter: Pick<
     Profile,
     'id' | 'full_name' | 'class_name' | 'major'
@@ -447,53 +456,88 @@ export async function updateProgressUpdateAction(
     }
   }
 
-  // 5. Hapus gambar lama yang dibuang siswa dari Storage & Database
+  // 5 & 6. Hapus gambar lama yang dibuang & perbarui caption secara paralel agar cepat
+  const cleanupAndCaptionTasks: PromiseLike<unknown>[] = []
+
   if (removedEvidenceRows.length > 0) {
     const removedPaths = removedEvidenceRows.map((r) => r.storage_path)
     const removedIds = removedEvidenceRows.map((r) => r.id)
-
-    await adminSupabase.storage.from('project-evidence').remove(removedPaths)
-    await adminSupabase.from('progress_evidence').delete().in('id', removedIds)
+    cleanupAndCaptionTasks.push(
+      adminSupabase.storage.from('project-evidence').remove(removedPaths),
+      adminSupabase.from('progress_evidence').delete().in('id', removedIds)
+    )
   }
 
-  // 6. Perbarui caption pada gambar lama yang dipertahankan
   for (const ev of keptEvidenceRows) {
     const updatedCaption = keptCaptionMap.get(ev.id) ?? null
     if (updatedCaption !== ev.caption) {
-      await adminSupabase
-        .from('progress_evidence')
-        .update({ caption: updatedCaption })
-        .eq('id', ev.id)
+      cleanupAndCaptionTasks.push(
+        adminSupabase
+          .from('progress_evidence')
+          .update({ caption: updatedCaption })
+          .eq('id', ev.id)
+      )
     }
   }
 
-  // 7. Perbarui record progress_updates (jika sebelumnya revision_requested, kembalikan ke pending)
-  const { error: updateErr } = await adminSupabase
-    .from('progress_updates')
-    .update({
-      title,
-      description,
-      status,
-      review_status: 'pending',
-    })
-    .eq('id', progress_id)
+  // 7. Catat jejak revisi (label Direvisi, waktu kirim ulang, dan snapshot isi lama vs baru)
+  const { cleanDescription: prevCleanDescription, revisionMeta: prevMeta } =
+    unpackProgressDescription(progressUpdate.description)
 
-  if (updateErr) {
+  const contentChanged =
+    progressUpdate.title.trim() !== title.trim() ||
+    prevCleanDescription.trim() !== description.trim() ||
+    progressUpdate.status !== status ||
+    newEvidenceRows.length > 0 ||
+    removedEvidenceRows.length > 0
+
+  const nextRevisionMeta: ProgressRevisionMeta | null =
+    contentChanged || progressUpdate.review_status === 'revision_requested'
+      ? {
+          revisionCount: (prevMeta?.revisionCount ?? 0) + 1,
+          revisedAt: new Date().toISOString(),
+          previousTitle: progressUpdate.title,
+          previousDescription: prevCleanDescription,
+          previousStatus: progressUpdate.status,
+        }
+      : prevMeta
+
+  const packedDescription = packProgressDescription(
+    description,
+    nextRevisionMeta
+  )
+
+  const [, updateResult] = await Promise.all([
+    cleanupAndCaptionTasks.length > 0
+      ? Promise.all(cleanupAndCaptionTasks)
+      : Promise.resolve(),
+    adminSupabase
+      .from('progress_updates')
+      .update({
+        title,
+        description: packedDescription,
+        status,
+        review_status: 'pending',
+      })
+      .eq('id', progress_id),
+  ])
+
+  if (updateResult.error) {
     return {
-      error: `Gagal memperbarui laporan progres: ${updateErr.message}`,
+      error: `Gagal memperbarui laporan progres: ${updateResult.error.message}`,
     }
   }
 
-  // 8. Sinkronkan status pengerjaan terkini pada tabel projects berdasarkan laporan paling akhir
+  // 8. Sinkronkan status pengerjaan terkini pada tabel projects hanya jika ini laporan terbaru
   const { data: latestProgress } = await adminSupabase
     .from('progress_updates')
-    .select('status')
+    .select('id, status')
     .eq('project_id', project_id)
     .order('created_at', { ascending: false })
     .limit(1)
-    .maybeSingle<{ status: Project['status'] }>()
+    .maybeSingle<{ id: string; status: Project['status'] }>()
 
-  if (latestProgress) {
+  if (latestProgress && latestProgress.status !== project.status) {
     await adminSupabase
       .from('projects')
       .update({ status: latestProgress.status })
@@ -501,12 +545,8 @@ export async function updateProgressUpdateAction(
   }
 
   revalidatePath(`/dashboard/projects/${project_id}`)
-  revalidatePath('/dashboard/projects')
-  revalidatePath('/dashboard')
   revalidatePath(`/teacher/projects/${project_id}`)
-  revalidatePath('/teacher/projects')
   revalidatePath('/teacher/reviews')
-  revalidatePath('/teacher')
 
   redirect(`/dashboard/projects/${project_id}`)
 }
@@ -654,12 +694,24 @@ export async function getProjectTimelineWithSignedUrls(
       signed_url: signedUrlMap.get(ev.storage_path) ?? null,
     }))
 
+    const rawDescription = u.description as string
+    const { cleanDescription, revisionMeta } =
+      unpackProgressDescription(rawDescription)
+    const fingerprint = computeProgressFingerprint(
+      u.title as string,
+      rawDescription,
+      u.status as string
+    )
+
     return {
       id: u.id as string,
       project_id: u.project_id as string,
       submitted_by: u.submitted_by as string,
       title: u.title as string,
-      description: u.description as string,
+      description: rawDescription,
+      clean_description: cleanDescription,
+      revision_meta: revisionMeta,
+      fingerprint,
       status: u.status,
       review_status: u.review_status,
       reviewed_by: u.reviewed_by as string | null,
@@ -674,4 +726,86 @@ export async function getProjectTimelineWithSignedUrls(
       evidence: evidenceWithUrls,
     }
   })
+}
+
+/**
+ * Mengambil SATU laporan progres beserta Signed URL bukti gambarnya saja (ringan & cepat).
+ */
+export async function getSingleProgressWithSignedUrls(
+  projectId: string,
+  progressId: string
+): Promise<TimelineProgressItem | null> {
+  const adminSupabase = createAdminClient()
+
+  const { data: u } = await adminSupabase
+    .from('progress_updates')
+    .select(
+      `
+      *,
+      submitter:submitted_by (id, full_name, class_name, major),
+      reviewer:reviewed_by (id, full_name),
+      progress_evidence (*)
+    `
+    )
+    .eq('id', progressId)
+    .eq('project_id', projectId)
+    .maybeSingle()
+
+  if (!u) return null
+
+  const rawEv = (
+    Array.isArray(u.progress_evidence) ? u.progress_evidence : []
+  ) as ProgressEvidence[]
+
+  const paths = rawEv.map((ev) => ev.storage_path).filter(Boolean)
+  const signedUrlMap = new Map<string, string>()
+
+  if (paths.length > 0) {
+    const { data: signedData } = await adminSupabase.storage
+      .from('project-evidence')
+      .createSignedUrls(paths, 60 * 60)
+
+    signedData?.forEach((item) => {
+      if (item.path && item.signedUrl) {
+        signedUrlMap.set(item.path, item.signedUrl)
+      }
+    })
+  }
+
+  const subProf = Array.isArray(u.submitter) ? u.submitter[0] : u.submitter
+  const revProf = Array.isArray(u.reviewer) ? u.reviewer[0] : u.reviewer
+  const rawDescription = u.description as string
+  const { cleanDescription, revisionMeta } =
+    unpackProgressDescription(rawDescription)
+  const fingerprint = computeProgressFingerprint(
+    u.title as string,
+    rawDescription,
+    u.status as string
+  )
+
+  return {
+    id: u.id as string,
+    project_id: u.project_id as string,
+    submitted_by: u.submitted_by as string,
+    title: u.title as string,
+    description: rawDescription,
+    clean_description: cleanDescription,
+    revision_meta: revisionMeta,
+    fingerprint,
+    status: u.status,
+    review_status: u.review_status,
+    reviewed_by: u.reviewed_by as string | null,
+    reviewed_at: u.reviewed_at as string | null,
+    created_at: u.created_at as string,
+    submitter:
+      (subProf as Pick<
+        Profile,
+        'id' | 'full_name' | 'class_name' | 'major'
+      > | null) ?? null,
+    reviewer: (revProf as Pick<Profile, 'id' | 'full_name'> | null) ?? null,
+    evidence: rawEv.map((ev) => ({
+      ...ev,
+      signed_url: signedUrlMap.get(ev.storage_path) ?? null,
+    })),
+  }
 }

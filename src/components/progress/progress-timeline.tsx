@@ -10,12 +10,17 @@ import {
   PROGRESS_REVIEW_STATUS_META,
   WORK_STATUS_META,
 } from '@/lib/constants/project'
+import { formatDateTimeWIB } from '@/lib/utils/date'
 import {
   Calendar,
-  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Edit3,
   Eye,
   FileImage,
+  GitCompareArrows,
+  History,
+  MessageSquareQuote,
   RotateCcw,
   Trash2,
   UserCircle2,
@@ -28,7 +33,11 @@ interface ProgressTimelineProps {
   currentUserId?: string
   isProjectOwner?: boolean
   isTeacher?: boolean
+  latestReviewNotes?: Record<string, string>
 }
+
+const DESCRIPTION_COLLAPSE_CHARS = 450
+const DESCRIPTION_COLLAPSE_LINES = 6
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`
@@ -37,11 +46,17 @@ function formatBytes(bytes: number): string {
   return `${(kb / 1024).toFixed(2)} MB`
 }
 
+function shouldCollapseText(text: string): boolean {
+  if (text.length > DESCRIPTION_COLLAPSE_CHARS) return true
+  return text.split('\n').length > DESCRIPTION_COLLAPSE_LINES
+}
+
 export function ProgressTimeline({
   items,
   currentUserId,
   isProjectOwner = false,
   isTeacher = false,
+  latestReviewNotes = {},
 }: ProgressTimelineProps) {
   const [lightboxImage, setLightboxImage] = useState<{
     url: string
@@ -50,6 +65,12 @@ export function ProgressTimeline({
     size: number
   } | null>(null)
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
+  const [expandedTextIds, setExpandedTextIds] = useState<
+    Record<string, boolean>
+  >({})
+  const [expandedDiffIds, setExpandedDiffIds] = useState<
+    Record<string, boolean>
+  >({})
   const [isDeleting, startDeleteTransition] = useTransition()
 
   if (items.length === 0) {
@@ -78,6 +99,14 @@ export function ProgressTimeline({
     })
   }
 
+  const toggleTextExpand = (id: string) => {
+    setExpandedTextIds((prev) => ({ ...prev, [id]: !prev[id] }))
+  }
+
+  const toggleDiffExpand = (id: string) => {
+    setExpandedDiffIds((prev) => ({ ...prev, [id]: !prev[id] }))
+  }
+
   return (
     <>
       <div className="relative pl-6 sm:pl-8 space-y-6 before:absolute before:top-3 before:bottom-3 before:left-2.5 sm:before:left-3.5 before:w-0.5 before:bg-[#23a455]/25">
@@ -85,13 +114,12 @@ export function ProgressTimeline({
           const reportNumber = totalCount - idx
           const workMeta = WORK_STATUS_META[item.status]
           const reviewMeta = PROGRESS_REVIEW_STATUS_META[item.review_status]
-          const formattedDate = new Date(item.created_at).toLocaleString(
-            'id-ID',
-            {
-              dateStyle: 'medium',
-              timeStyle: 'short',
-            }
-          )
+          const formattedDate = formatDateTimeWIB(item.created_at)
+          const cleanText = item.clean_description ?? item.description
+          const isLongText = shouldCollapseText(cleanText)
+          const isTextExpanded = Boolean(expandedTextIds[item.id])
+          const isDiffExpanded = Boolean(expandedDiffIds[item.id])
+          const latestNote = latestReviewNotes[item.id] ?? null
 
           const canModifyItem =
             Boolean(currentUserId) &&
@@ -123,6 +151,16 @@ export function ProgressTimeline({
                       >
                         Status Kerja: {workMeta.label}
                       </span>
+                      {item.revision_meta && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-800">
+                          <History className="h-3 w-3 text-indigo-600" />
+                          Direvisi
+                          {item.revision_meta.revisionCount > 1
+                            ? ` (${item.revision_meta.revisionCount}x)`
+                            : ''}{' '}
+                          · {formatDateTimeWIB(item.revision_meta.revisedAt)}
+                        </span>
+                      )}
                     </div>
                     <h4 className="mt-1.5 text-base font-bold text-slate-900">
                       {item.title}
@@ -165,7 +203,9 @@ export function ProgressTimeline({
                 {confirmDeleteId === item.id && (
                   <div className="rounded-xl bg-red-50 border border-red-200 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <p className="text-xs text-red-800 font-medium">
-                      Yakin ingin menghapus <strong>Laporan #{reportNumber}</strong> beserta seluruh gambar buktinya?
+                      Yakin ingin menghapus{' '}
+                      <strong>Laporan #{reportNumber}</strong> beserta seluruh
+                      gambar buktinya?
                     </p>
                     <div className="flex items-center gap-2 shrink-0">
                       <button
@@ -190,38 +230,145 @@ export function ProgressTimeline({
                 )}
 
                 {/* Identitas Pengirim (Penting untuk Timeline Bersama Kelompok) */}
-                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 bg-white rounded-xl px-3 py-2 border border-slate-200/80">
-                  <UserCircle2 className="h-4 w-4 text-[#23a455] shrink-0" />
-                  <span>
-                    Dikirim oleh:{' '}
-                    <strong className="text-slate-900">
-                      {item.submitter?.full_name ?? 'Siswa'}
-                    </strong>
-                    {item.submitter?.class_name && (
-                      <span className="text-slate-500">
-                        {' '}
-                        ({item.submitter.class_name} ·{' '}
-                        {item.submitter.major || '-'})
-                      </span>
-                    )}
-                  </span>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 bg-white rounded-xl px-3 py-2 border border-slate-200/80">
+                  <div className="flex items-center gap-2">
+                    <UserCircle2 className="h-4 w-4 text-[#23a455] shrink-0" />
+                    <span>
+                      Dikirim oleh:{' '}
+                      <strong className="text-slate-900">
+                        {item.submitter?.full_name ?? 'Siswa'}
+                      </strong>
+                      {item.submitter?.class_name && (
+                        <span className="text-slate-500">
+                          {' '}
+                          ({item.submitter.class_name} ·{' '}
+                          {item.submitter.major || '-'})
+                        </span>
+                      )}
+                    </span>
+                  </div>
+
+                  {item.revision_meta && (
+                    <button
+                      type="button"
+                      onClick={() => toggleDiffExpand(item.id)}
+                      className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 border border-indigo-200 px-2.5 py-1 text-[11px] font-semibold text-indigo-800 hover:bg-indigo-100 transition-colors cursor-pointer"
+                    >
+                      <GitCompareArrows className="h-3.5 w-3.5" />
+                      {isDiffExpanded
+                        ? 'Tutup Perbandingan'
+                        : 'Bandingkan Isi Lama vs Baru'}
+                    </button>
+                  )}
                 </div>
 
-                {/* Deskripsi Perubahan */}
-                <p className="text-xs sm:text-sm text-slate-700 whitespace-pre-line leading-relaxed">
-                  {item.description}
-                </p>
+                {/* Pembanding Isi Lama vs Isi Baru (Jika Pernah Direvisi) */}
+                {item.revision_meta && isDiffExpanded && (
+                  <div className="rounded-xl border border-indigo-200 bg-indigo-50/40 p-3.5 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="font-bold text-indigo-900 flex items-center gap-1.5">
+                        <GitCompareArrows className="h-4 w-4 text-indigo-600" />
+                        Perbandingan Revisi Terakhir
+                      </span>
+                      <span className="text-[11px] text-indigo-700">
+                        Dikirim ulang:{' '}
+                        {formatDateTimeWIB(item.revision_meta.revisedAt)}
+                      </span>
+                    </div>
 
-                {/* Banner Status Verifikasi Guru untuk Siswa jika diminta revisi */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <div className="rounded-xl border border-red-200/80 bg-white p-3 space-y-1.5">
+                        <span className="inline-block rounded-md bg-red-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-red-700">
+                          Versi Sebelumnya
+                        </span>
+                        <p className="text-xs font-bold text-slate-700">
+                          {item.revision_meta.previousTitle}
+                        </p>
+                        <p className="text-xs text-slate-600 whitespace-pre-line leading-relaxed max-h-48 overflow-y-auto">
+                          {item.revision_meta.previousDescription}
+                        </p>
+                      </div>
+
+                      <div className="rounded-xl border border-[#23a455]/40 bg-white p-3 space-y-1.5">
+                        <span className="inline-block rounded-md bg-[#eaf8ef] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#145e30]">
+                          Versi Terbaru (Saat Ini)
+                        </span>
+                        <p className="text-xs font-bold text-slate-900">
+                          {item.title}
+                        </p>
+                        <p className="text-xs text-slate-800 whitespace-pre-line leading-relaxed max-h-48 overflow-y-auto">
+                          {cleanText}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Deskripsi Perubahan dengan Collapse Otomatis untuk Teks Panjang */}
+                <div className="space-y-1.5">
+                  <p
+                    className={`text-xs sm:text-sm text-slate-700 whitespace-pre-line leading-relaxed break-words ${
+                      isLongText && !isTextExpanded ? 'line-clamp-6' : ''
+                    }`}
+                  >
+                    {cleanText}
+                  </p>
+                  {isLongText && (
+                    <button
+                      type="button"
+                      onClick={() => toggleTextExpand(item.id)}
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#23a455] hover:underline cursor-pointer"
+                    >
+                      {isTextExpanded ? (
+                        <>
+                          Tampilkan Lebih Ringkas
+                          <ChevronUp className="h-3.5 w-3.5" />
+                        </>
+                      ) : (
+                        <>
+                          Baca Selengkapnya ({cleanText.length.toLocaleString('id-ID')}{' '}
+                          karakter)
+                          <ChevronDown className="h-3.5 w-3.5" />
+                        </>
+                      )}
+                    </button>
+                  )}
+                </div>
+
+                {/* Banner Status Verifikasi Guru untuk Siswa jika diminta revisi (langsung tampilkan catatan revisi + tombol Edit) */}
                 {!isTeacher && item.review_status === 'revision_requested' && (
-                  <div className="rounded-xl bg-orange-50 border border-orange-200 p-3.5 space-y-1">
-                    <span className="text-xs font-bold text-orange-900 flex items-center gap-1.5">
-                      <RotateCcw className="h-4 w-4 text-orange-600" />
-                      Guru Meminta Revisi pada Laporan Progres Ini
-                    </span>
-                    <p className="text-xs text-orange-800">
-                      Silakan klik tombol <strong>Edit</strong> di kanan atas untuk memperbaiki laporan pengerjaan atau mengganti bukti gambar sesuai arahan guru.
-                    </p>
+                  <div className="rounded-xl bg-orange-50 border border-orange-200 p-4 space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                      <span className="text-xs font-bold text-orange-900 flex items-center gap-1.5">
+                        <RotateCcw className="h-4 w-4 text-orange-600 shrink-0" />
+                        Guru Meminta Revisi pada Laporan Progres Ini
+                      </span>
+                      {canModifyItem && (
+                        <Link
+                          href={`/dashboard/projects/${item.project_id}/progress/${item.id}/edit`}
+                          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-orange-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-orange-700 transition-colors shadow-2xs shrink-0"
+                        >
+                          <Edit3 className="h-3.5 w-3.5" />
+                          Perbaiki Laporan Sekarang
+                        </Link>
+                      )}
+                    </div>
+
+                    {latestNote ? (
+                      <div className="rounded-xl bg-white border border-orange-200/80 p-3 space-y-1">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-orange-700 flex items-center gap-1.5">
+                          <MessageSquareQuote className="h-3.5 w-3.5" />
+                          Catatan Revisi dari Guru:
+                        </span>
+                        <p className="text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed">
+                          {latestNote}
+                        </p>
+                      </div>
+                    ) : (
+                      <p className="text-xs text-orange-800">
+                        Silakan tekan tombol <strong>Perbaiki Laporan Sekarang</strong> di atas (atau tombol <strong>Edit</strong> di samping tanggal laporan) untuk memperbaiki laporan sesuai arahan guru.
+                      </p>
+                    )}
                   </div>
                 )}
 
@@ -231,6 +378,8 @@ export function ProgressTimeline({
                     projectId={item.project_id}
                     progressId={item.id}
                     currentReviewStatus={item.review_status}
+                    fingerprint={item.fingerprint}
+                    latestNote={latestNote}
                   />
                 )}
 
@@ -283,13 +432,9 @@ export function ProgressTimeline({
                           </div>
 
                           <div className="p-2.5 space-y-1">
-                            {ev.caption ? (
+                            {ev.caption && (
                               <p className="text-xs font-medium text-slate-800 line-clamp-2">
                                 {ev.caption}
-                              </p>
-                            ) : (
-                              <p className="text-xs italic text-slate-400">
-                                Tanpa caption
                               </p>
                             )}
                             <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono">

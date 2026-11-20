@@ -2,6 +2,7 @@ import Link from 'next/link'
 import {
   Users,
   UserPlus,
+  RotateCcw,
   Search,
   FolderKanban,
   ChevronRight,
@@ -146,6 +147,16 @@ export default async function TeacherStudentsPage({
           >
             Filter
           </button>
+          {(q || classFilter || majorFilter) && (
+            <Link
+              href="/teacher/students"
+              title="Reset filter"
+              className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors shrink-0"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Reset
+            </Link>
+          )}
         </div>
       </form>
 

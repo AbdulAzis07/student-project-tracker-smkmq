@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useTransition } from 'react'
-import { Trash2, AlertTriangle } from 'lucide-react'
+import { Trash2, AlertTriangle, X } from 'lucide-react'
 import { deleteStudentByTeacherAction } from '@/lib/actions/students'
 
 interface DeleteStudentButtonProps {
@@ -17,7 +17,7 @@ export function DeleteStudentButton({
   redirectAfter = false,
   compact = false,
 }: DeleteStudentButtonProps) {
-  const [confirming, setConfirming] = useState(false)
+  const [confirmOpen, setConfirmOpen] = useState(false)
   const [isPending, startTransition] = useTransition()
 
   const handleDelete = () => {
@@ -27,14 +27,15 @@ export function DeleteStudentButton({
 
     startTransition(async () => {
       await deleteStudentByTeacherAction(fd)
+      setConfirmOpen(false)
     })
   }
 
-  if (!confirming) {
-    return (
+  return (
+    <>
       <button
         type="button"
-        onClick={() => setConfirming(true)}
+        onClick={() => setConfirmOpen(true)}
         className={
           compact
             ? 'inline-flex items-center gap-1 rounded-xl border border-red-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors cursor-pointer'
@@ -44,43 +45,70 @@ export function DeleteStudentButton({
         <Trash2 className="h-3.5 w-3.5" />
         <span>{compact ? 'Hapus' : 'Hapus Akun Siswa Ini'}</span>
       </button>
-    )
-  }
 
-  return (
-    <div
-      className={
-        compact
-          ? 'inline-flex items-center gap-1.5 rounded-xl bg-red-50 border border-red-200 px-2.5 py-1'
-          : 'rounded-xl bg-red-50 border border-red-200 p-3.5 space-y-2.5'
-      }
-    >
-      {!compact && (
-        <div className="flex items-start gap-2 text-xs text-red-800">
-          <AlertTriangle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
-          <p>
-            Hapus permanen akun <strong>{studentName}</strong> beserta data terkaitnya?
-          </p>
+      {confirmOpen && (
+        <div
+          onClick={() => !isPending && setConfirmOpen(false)}
+          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 text-left whitespace-normal"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden"
+          >
+            <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <div className="h-9 w-9 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center shrink-0">
+                  <AlertTriangle className="h-5 w-5 text-red-600" />
+                </div>
+                <h3 className="text-sm sm:text-base font-bold text-slate-900">
+                  Konfirmasi Hapus Akun Siswa
+                </h3>
+              </div>
+              <button
+                type="button"
+                disabled={isPending}
+                onClick={() => setConfirmOpen(false)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-3 text-xs sm:text-sm text-slate-700">
+              <p className="leading-relaxed">
+                Anda akan menghapus akun siswa{' '}
+                <strong className="text-slate-900">{studentName}</strong> secara
+                permanen.
+              </p>
+              <div className="rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-red-800 leading-relaxed">
+                Seluruh data terkait akun ini (project yang dimiliki, riwayat
+                progres, dan komentar yang dikirim oleh siswa ini) akan ikut
+                terhapus dan <strong>tidak dapat dikembalikan</strong>.
+              </div>
+            </div>
+
+            <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                disabled={isPending}
+                onClick={() => setConfirmOpen(false)}
+                className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                disabled={isPending}
+                onClick={handleDelete}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-4 py-2 text-xs font-bold text-white hover:bg-red-700 disabled:opacity-60 transition-colors cursor-pointer"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                {isPending ? 'Menghapus...' : 'Ya, Hapus Permanen'}
+              </button>
+            </div>
+          </div>
         </div>
       )}
-      <div className="flex items-center gap-1.5">
-        <button
-          type="button"
-          disabled={isPending}
-          onClick={handleDelete}
-          className="rounded-lg bg-red-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-60 transition-colors cursor-pointer"
-        >
-          {isPending ? 'Menghapus...' : 'Ya, Hapus'}
-        </button>
-        <button
-          type="button"
-          disabled={isPending}
-          onClick={() => setConfirming(false)}
-          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
-        >
-          Batal
-        </button>
-      </div>
-    </div>
+    </>
   )
 }

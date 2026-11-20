@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useTransition } from 'react'
+import { useRouter } from 'next/navigation'
 import {
   reviewProgressUpdateAction,
   type ReviewActionState,
@@ -11,31 +12,45 @@ import {
   Send,
   AlertCircle,
   MessageSquareQuote,
+  RefreshCw,
 } from 'lucide-react'
 
 interface ProgressVerificationCardProps {
   projectId: string
   progressId: string
   currentReviewStatus: 'pending' | 'approved' | 'revision_requested'
+  fingerprint: string
   latestNote?: string | null
+  onVerified?: (decision: 'approved' | 'revision_requested') => void
 }
 
 export function ProgressVerificationCard({
   projectId,
   progressId,
   currentReviewStatus,
+  fingerprint,
   latestNote,
+  onVerified,
 }: ProgressVerificationCardProps) {
+  const router = useRouter()
   const [isOpen, setIsOpen] = useState(currentReviewStatus === 'pending')
-  const [decision, setDecision] = useState<'approved' | 'revision_requested'>(
-    currentReviewStatus === 'revision_requested' ? 'revision_requested' : 'approved'
-  )
-  const [note, setNote] = useState(latestNote ?? '')
+  // Tidak ada pilihan bawaan (kosong) agar Guru memilih Setujui atau Revisi secara sadar
+  const [decision, setDecision] = useState<
+    '' | 'approved' | 'revision_requested'
+  >('')
+  const [note, setNote] = useState('')
   const [state, setState] = useState<ReviewActionState>({})
   const [isPending, startTransition] = useTransition()
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (!decision) {
+      setState({
+        error:
+          'Silakan pilih salah satu keputusan terlebih dahulu (Setujui atau Minta Revisi).',
+      })
+      return
+    }
     setState({})
 
     const fd = new FormData()
@@ -43,12 +58,16 @@ export function ProgressVerificationCard({
     fd.set('progress_id', progressId)
     fd.set('decision', decision)
     fd.set('note', note)
+    fd.set('expected_fingerprint', fingerprint)
 
     startTransition(async () => {
       const res = await reviewProgressUpdateAction({}, fd)
       setState(res)
       if (res.success) {
         setIsOpen(false)
+        setDecision('')
+        setNote('')
+        onVerified?.(decision)
       }
     })
   }
@@ -63,7 +82,10 @@ export function ProgressVerificationCard({
 
         <button
           type="button"
-          onClick={() => setIsOpen((prev) => !prev)}
+          onClick={() => {
+            setIsOpen((prev) => !prev)
+            setState({})
+          }}
           className="text-xs font-semibold text-[#23a455] hover:underline cursor-pointer"
         >
           {isOpen ? 'Tutup Panel' : 'Ubah / Verifikasi Progres'}
@@ -71,9 +93,21 @@ export function ProgressVerificationCard({
       </div>
 
       {state.error && (
-        <div className="rounded-lg bg-red-50 border border-red-200 p-2.5 flex items-start gap-2 text-xs text-red-700">
-          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-          <span>{state.error}</span>
+        <div className="rounded-lg bg-red-50 border border-red-200 p-3 space-y-2 text-xs text-red-700">
+          <div className="flex items-start gap-2">
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+            <span>{state.error}</span>
+          </div>
+          {state.versionConflict && (
+            <button
+              type="button"
+              onClick={() => router.refresh()}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700 transition-colors cursor-pointer"
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+              Muat Ulang Versi Terbaru
+            </button>
+          )}
         </div>
       )}
 
@@ -86,12 +120,15 @@ export function ProgressVerificationCard({
 
       {isOpen ? (
         <form onSubmit={handleSubmit} className="space-y-3 pt-1">
+          <p className="text-[11px] font-medium text-slate-600">
+            Pilih salah satu keputusan di bawah secara sadar sebelum menyimpan:
+          </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <label
               className={`flex items-center gap-2.5 rounded-xl border p-2.5 cursor-pointer text-xs font-bold transition-colors ${
                 decision === 'approved'
-                  ? 'border-[#23a455] bg-white text-[#145e30] shadow-xs'
-                  : 'border-slate-200 bg-white/70 text-slate-700 hover:bg-white'
+                  ? 'border-[#23a455] bg-white text-[#145e30] ring-1 ring-[#23a455] shadow-xs'
+                  : 'border-slate-200 bg-white/80 text-slate-700 hover:bg-white'
               }`}
             >
               <input
@@ -100,7 +137,7 @@ export function ProgressVerificationCard({
                 value="approved"
                 checked={decision === 'approved'}
                 onChange={() => setDecision('approved')}
-                className="text-[#23a455] focus:ring-[#23a455]"
+                className="accent-[#23a455] h-4 w-4"
               />
               <CheckCircle2 className="h-4 w-4 text-[#23a455]" />
               Setujui Progres Ini
@@ -109,8 +146,8 @@ export function ProgressVerificationCard({
             <label
               className={`flex items-center gap-2.5 rounded-xl border p-2.5 cursor-pointer text-xs font-bold transition-colors ${
                 decision === 'revision_requested'
-                  ? 'border-orange-400 bg-white text-orange-900 shadow-xs'
-                  : 'border-slate-200 bg-white/70 text-slate-700 hover:bg-white'
+                  ? 'border-orange-500 bg-white text-orange-900 ring-1 ring-orange-500 shadow-xs'
+                  : 'border-slate-200 bg-white/80 text-slate-700 hover:bg-white'
               }`}
             >
               <input
@@ -119,7 +156,7 @@ export function ProgressVerificationCard({
                 value="revision_requested"
                 checked={decision === 'revision_requested'}
                 onChange={() => setDecision('revision_requested')}
-                className="text-orange-500 focus:ring-orange-500"
+                className="accent-orange-600 h-4 w-4"
               />
               <RotateCcw className="h-4 w-4 text-orange-600" />
               Minta Revisi Progres
@@ -131,6 +168,7 @@ export function ProgressVerificationCard({
               rows={2}
               value={note}
               onChange={(e) => setNote(e.target.value)}
+              required={decision === 'revision_requested'}
               placeholder={
                 decision === 'revision_requested'
                   ? 'Tuliskan catatan apa saja yang harus diperbaiki oleh siswa (wajib min. 5 karakter)...'
@@ -143,11 +181,21 @@ export function ProgressVerificationCard({
           <div className="flex justify-end">
             <button
               type="submit"
-              disabled={isPending}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#23a455] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1c8745] disabled:opacity-50 transition-colors cursor-pointer"
+              disabled={isPending || !decision}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold text-white transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                decision === 'revision_requested'
+                  ? 'bg-orange-600 hover:bg-orange-700'
+                  : 'bg-[#23a455] hover:bg-[#1c8745]'
+              }`}
             >
               <Send className="h-3.5 w-3.5" />
-              {isPending ? 'Menyimpan...' : 'Simpan Keputusan Verifikasi'}
+              {isPending
+                ? 'Menyimpan...'
+                : !decision
+                  ? 'Pilih Keputusan Terlebih Dahulu'
+                  : decision === 'revision_requested'
+                    ? 'Kirim Permintaan Revisi'
+                    : 'Setujui Progres Ini'}
             </button>
           </div>
         </form>

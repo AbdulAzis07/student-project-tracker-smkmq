@@ -116,7 +116,7 @@ export default async function TeacherApprovalsQueuePage({
           }`}
         >
           <CheckCircle2 className="h-4 w-4" />
-          <span>Siap Diperiksa Guru (`pending_admin`)</span>
+          <span>Siap Diperiksa Guru</span>
           <span
             className={`rounded-full px-2 py-0.5 text-xs font-bold ${
               activeTab === 'ready'
@@ -137,7 +137,7 @@ export default async function TeacherApprovalsQueuePage({
           }`}
         >
           <Clock className="h-4 w-4" />
-          <span>Menunggu Anggota Kelompok (`pending_members`)</span>
+          <span>Menunggu Anggota Kelompok</span>
           <span
             className={`rounded-full px-2 py-0.5 text-xs font-bold ${
               activeTab === 'members'
@@ -158,7 +158,7 @@ export default async function TeacherApprovalsQueuePage({
           }`}
         >
           <RotateCcw className="h-4 w-4" />
-          <span>Diminta Revisi (`revision_requested`)</span>
+          <span>Diminta Revisi</span>
           <span
             className={`rounded-full px-2 py-0.5 text-xs font-bold ${
               activeTab === 'revision'
@@ -230,7 +230,7 @@ export default async function TeacherApprovalsQueuePage({
 
                     <div>
                       <Link
-                        href={`/teacher/projects/${proj.id}`}
+                        href={`/teacher/projects/${proj.id}?from=approvals`}
                         className="text-base font-bold text-slate-900 hover:text-[#23a455]"
                       >
                         {proj.name}
@@ -300,7 +300,7 @@ export default async function TeacherApprovalsQueuePage({
 
                   <div className="flex items-center gap-2 shrink-0">
                     <Link
-                      href={`/teacher/projects/${proj.id}`}
+                      href={`/teacher/projects/${proj.id}?from=approvals`}
                       className="inline-flex items-center gap-1.5 rounded-xl bg-[#23a455] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#1c8745] transition-colors"
                     >
                       Periksa & Beri Keputusan
