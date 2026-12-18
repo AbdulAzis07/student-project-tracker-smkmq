@@ -8,13 +8,18 @@ import {
   PlusCircle,
   MailCheck,
   UserCircle2,
+  BookOpenCheck,
 } from 'lucide-react'
 
 interface StudentNavProps {
   pendingInvitesCount: number
+  isGrade12: boolean
 }
 
-export function StudentNav({ pendingInvitesCount }: StudentNavProps) {
+export function StudentNav({
+  pendingInvitesCount,
+  isGrade12,
+}: StudentNavProps) {
   const pathname = usePathname()
 
   const links = [
@@ -44,6 +49,16 @@ export function StudentNav({ pendingInvitesCount }: StudentNavProps) {
       badge: pendingInvitesCount,
       exact: false,
     },
+    ...(isGrade12
+      ? [
+          {
+            href: '/dashboard/pkl',
+            label: 'Logbook PKL',
+            icon: BookOpenCheck,
+            exact: false,
+          },
+        ]
+      : []),
     {
       href: '/dashboard/profile',
       label: 'Profil Saya',

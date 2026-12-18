@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { GraduationCap, LogOut } from 'lucide-react'
-import { requireRole } from '@/lib/auth/session'
+import { isGrade12Class, requireRole } from '@/lib/auth/session'
 import { logoutAction } from '@/lib/actions/auth'
 import { createAdminClient } from '@/lib/supabase/server'
 import { StudentNav } from '@/components/layout/student-nav'
@@ -60,7 +60,10 @@ export default async function StudentLayout({
           </div>
         </div>
 
-        <StudentNav pendingInvitesCount={pendingInvitesCount ?? 0} />
+        <StudentNav
+          pendingInvitesCount={pendingInvitesCount ?? 0}
+          isGrade12={isGrade12Class(profile.class_name)}
+        />
       </header>
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">

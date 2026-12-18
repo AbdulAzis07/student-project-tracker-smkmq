@@ -13,17 +13,24 @@ export default async function TeacherLayout({
   const { user, profile } = await requireRole('teacher')
   const supabase = createAdminClient()
 
-  const [{ count: pendingApprovalsCount }, { count: pendingReviewsCount }] =
-    await Promise.all([
-      supabase
-        .from('projects')
-        .select('*', { count: 'exact', head: true })
-        .eq('approval_status', 'pending_admin'),
-      supabase
-        .from('progress_updates')
-        .select('*', { count: 'exact', head: true })
-        .eq('review_status', 'pending'),
-    ])
+  const [
+    { count: pendingApprovalsCount },
+    { count: pendingReviewsCount },
+    { count: pendingPklCount },
+  ] = await Promise.all([
+    supabase
+      .from('projects')
+      .select('*', { count: 'exact', head: true })
+      .eq('approval_status', 'pending_admin'),
+    supabase
+      .from('progress_updates')
+      .select('*', { count: 'exact', head: true })
+      .eq('review_status', 'pending'),
+    supabase
+      .from('pkl_logbooks')
+      .select('*', { count: 'exact', head: true })
+      .eq('review_status', 'pending'),
+  ])
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
@@ -67,6 +74,7 @@ export default async function TeacherLayout({
         <TeacherNav
           pendingApprovalsCount={pendingApprovalsCount ?? 0}
           pendingReviewsCount={pendingReviewsCount ?? 0}
+          pendingPklCount={pendingPklCount ?? 0}
         />
       </header>
 

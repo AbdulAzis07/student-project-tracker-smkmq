@@ -58,6 +58,10 @@ export const getCurrentUserWithProfile = cache(
   }
 )
 
+export function isGrade12Class(className?: string | null): boolean {
+  return (className ?? '').toUpperCase().includes('XII')
+}
+
 export async function requireRole(expectedRole: UserRole) {
   const session = await getCurrentUserWithProfile()
 
@@ -72,5 +76,13 @@ export async function requireRole(expectedRole: UserRole) {
     redirect('/dashboard')
   }
 
+  return session
+}
+
+export async function requireGrade12Student() {
+  const session = await requireRole('student')
+  if (!isGrade12Class(session.profile.class_name)) {
+    redirect('/dashboard')
+  }
   return session
 }

@@ -102,3 +102,40 @@ export interface ProjectReview {
   note: string | null
   created_at: string
 }
+
+export interface PklProfile {
+  student_id: string
+  company_name: string
+  company_address: string | null
+  field_supervisor: string | null
+  division: string | null
+  start_date: string | null
+  end_date: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface PklLogbook {
+  id: string
+  student_id: string
+  log_date: string
+  duration_minutes: number
+  title: string
+  description: string
+  review_status: ProgressReviewStatus
+  review_note: string | null
+  reviewed_by: string | null
+  reviewed_at: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface PklLogbookEvidence {
+  id: string
+  logbook_id: string
+  storage_path: string
+  caption: string | null
+  mime_type: AllowedImageMimeType
+  file_size: number
+  created_at: string
+}

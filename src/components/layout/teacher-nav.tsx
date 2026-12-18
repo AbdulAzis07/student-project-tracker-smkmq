@@ -8,16 +8,19 @@ import {
   FolderKanban,
   CheckCircle2,
   ClipboardCheck,
+  BookOpenCheck,
 } from 'lucide-react'
 
 interface TeacherNavProps {
   pendingApprovalsCount: number
   pendingReviewsCount: number
+  pendingPklCount: number
 }
 
 export function TeacherNav({
   pendingApprovalsCount,
   pendingReviewsCount,
+  pendingPklCount,
 }: TeacherNavProps) {
   const pathname = usePathname()
 
@@ -52,6 +55,13 @@ export function TeacherNav({
       label: 'Verifikasi Progres',
       icon: ClipboardCheck,
       badge: pendingReviewsCount,
+      exact: false,
+    },
+    {
+      href: '/teacher/pkl',
+      label: 'Logbook PKL',
+      icon: BookOpenCheck,
+      badge: pendingPklCount,
       exact: false,
     },
   ]
