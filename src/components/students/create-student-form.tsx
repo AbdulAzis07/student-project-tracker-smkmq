@@ -46,18 +46,18 @@ export function CreateStudentForm() {
   return (
     <div className="space-y-6">
       {state.success && state.createdStudent && (
-        <div className="rounded-2xl bg-[#eaf8ef] border border-[#23a455]/30 p-6 shadow-xs">
+        <div role="status" className="rounded-2xl bg-brand-light border border-brand/30 p-6 shadow-xs">
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="h-6 w-6 text-[#23a455] shrink-0 mt-0.5" />
+            <CheckCircle2 className="h-6 w-6 text-brand shrink-0 mt-0.5" />
             <div className="flex-1">
-              <h3 className="text-base font-bold text-[#145e30]">
+              <h3 className="text-base font-bold text-brand-dark">
                 Akun Siswa Berhasil Dibuat!
               </h3>
               <p className="mt-1 text-xs sm:text-sm text-slate-700">
                 Akun Supabase Auth dan profil siswa telah terhubung dengan UUID yang sama. Bagikan kredensial berikut kepada siswa:
               </p>
 
-              <div className="mt-4 rounded-xl bg-white border border-[#23a455]/20 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+              <div className="mt-4 rounded-xl bg-white border border-brand/20 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                 <div>
                   <span className="text-xs text-slate-500 block">
                     Nama Lengkap
@@ -79,7 +79,7 @@ export function CreateStudentForm() {
                   <span className="text-xs text-slate-500 block">
                     Email Login
                   </span>
-                  <span className="font-mono font-semibold text-[#23a455]">
+                  <span className="font-mono font-semibold text-brand">
                     {state.createdStudent.email}
                   </span>
                 </div>
@@ -97,7 +97,7 @@ export function CreateStudentForm() {
                 <button
                   type="button"
                   onClick={handleCopyCredentials}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#23a455] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1c8745] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover transition-colors cursor-pointer"
                 >
                   {copied ? (
                     <>
@@ -125,7 +125,7 @@ export function CreateStudentForm() {
 
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-8">
         {state.error && (
-          <div className="mb-6 rounded-xl bg-red-50 border border-red-200 p-4 flex items-start gap-3">
+          <div role="alert" className="mb-6 rounded-xl bg-red-50 border border-red-200 p-4 flex items-start gap-3">
             <AlertCircle className="h-5 w-5 text-red-600 shrink-0 mt-0.5" />
             <p className="text-sm text-red-700">{state.error}</p>
           </div>
@@ -145,7 +145,7 @@ export function CreateStudentForm() {
               type="text"
               required
               placeholder="Contoh: Ahmad Fauzan"
-              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
             />
           </div>
 
@@ -162,7 +162,7 @@ export function CreateStudentForm() {
                 name="class_name"
                 required
                 defaultValue="X"
-                className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+                className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
               >
                 {CLASS_SUGGESTIONS.map((cls) => (
                   <option key={cls} value={cls}>
@@ -184,7 +184,7 @@ export function CreateStudentForm() {
                 name="major"
                 required
                 defaultValue="RPL/PPLG"
-                className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+                className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
               >
                 {MAJOR_SUGGESTIONS.map((mjr) => (
                   <option key={mjr} value={mjr}>
@@ -209,7 +209,7 @@ export function CreateStudentForm() {
                 type="email"
                 required
                 placeholder="fauzan@siswa.smkmq.sch.id"
-                className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+                className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
               />
               <p className="mt-1 text-xs text-slate-500">
                 Digunakan siswa saat login ke sistem.
@@ -227,7 +227,7 @@ export function CreateStudentForm() {
                 <button
                   type="button"
                   onClick={handleGeneratePassword}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#23a455] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline cursor-pointer"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   Buat Otomatis
@@ -243,12 +243,12 @@ export function CreateStudentForm() {
                   value={passwordValue}
                   onChange={(e) => setPasswordValue(e.target.value)}
                   placeholder="Minimal 6 karakter"
-                  className="block w-full rounded-xl border border-slate-300 bg-white pl-3.5 pr-10 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20 font-mono"
+                  className="block w-full rounded-xl border border-slate-300 bg-white pl-3.5 pr-10 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 font-mono"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 cursor-pointer"
+                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500 hover:text-slate-600 cursor-pointer"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -259,7 +259,7 @@ export function CreateStudentForm() {
               </div>
               <p className="mt-1 text-xs text-slate-500">
                 Role otomatis ditetapkan sebagai{' '}
-                <code className="font-mono text-[#23a455] font-semibold">
+                <code className="font-mono text-brand font-semibold">
                   student
                 </code>
                 .
@@ -279,7 +279,7 @@ export function CreateStudentForm() {
             <button
               type="submit"
               disabled={isPending}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#23a455] px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#1c8745] disabled:opacity-60 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-brand-hover disabled:opacity-60 transition-colors cursor-pointer"
             >
               <UserPlus className="h-4 w-4" />
               {isPending ? 'Membuat Akun Siswa...' : 'Buat Akun Siswa'}

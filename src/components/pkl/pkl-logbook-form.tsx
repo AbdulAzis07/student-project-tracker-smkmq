@@ -282,7 +282,7 @@ export function PklLogbookForm({
               name="log_date"
               required
               defaultValue={initialLogbook?.log_date ?? defaultDate}
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#23a455] focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-800 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
             />
           </div>
 
@@ -291,7 +291,7 @@ export function PklLogbookForm({
               Durasi Kerja (Log Time) <span className="text-red-500">*</span>
             </label>
             <div className="flex items-center gap-2">
-              <div className="flex-1 flex items-center rounded-xl border border-slate-200 px-3 py-2 focus-within:border-[#23a455]">
+              <div className="flex-1 flex items-center rounded-xl border border-slate-200 px-3 py-2 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20">
                 <input
                   type="number"
                   name="hours"
@@ -303,7 +303,7 @@ export function PklLogbookForm({
                 />
                 <span className="text-xs font-medium text-slate-500 ml-1">jam</span>
               </div>
-              <div className="flex-1 flex items-center rounded-xl border border-slate-200 px-3 py-2 focus-within:border-[#23a455]">
+              <div className="flex-1 flex items-center rounded-xl border border-slate-200 px-3 py-2 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20">
                 <input
                   type="number"
                   name="minutes"
@@ -317,7 +317,7 @@ export function PklLogbookForm({
               </div>
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 text-[11px] text-slate-400 mr-1">
+              <span className="inline-flex items-center gap-1 text-[11px] text-slate-500 mr-1">
                 <Clock className="h-3 w-3" /> Cepat:
               </span>
               {PKL_DURATION_PRESETS.map((preset) => (
@@ -330,7 +330,7 @@ export function PklLogbookForm({
                   }}
                   className={`rounded-lg border px-2 py-0.5 text-[11px] font-medium transition-colors cursor-pointer ${
                     hours === preset.hours && minutes === preset.minutes
-                      ? 'bg-[#eaf8ef] border-[#23a455] text-[#145e30]'
+                      ? 'bg-brand-light border-brand text-brand-dark'
                       : 'border-slate-200 text-slate-600 hover:bg-slate-50'
                   }`}
                 >
@@ -353,7 +353,7 @@ export function PklLogbookForm({
             maxLength={120}
             defaultValue={initialLogbook?.title ?? ''}
             placeholder="Contoh: Setup Jaringan LAN & Konfigurasi Router Mikrotik"
-            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#23a455] focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-800 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           />
         </div>
 
@@ -362,7 +362,7 @@ export function PklLogbookForm({
             <label className="block text-xs font-semibold text-slate-700">
               Deskripsi Pelaporan Kegiatan <span className="text-red-500">*</span>
             </label>
-            <span className="text-[11px] text-slate-400">
+            <span className="text-[11px] text-slate-500">
               {descriptionLength.toLocaleString('id-ID')} /{' '}
               {MAX_PROGRESS_DESCRIPTION_LENGTH.toLocaleString('id-ID')}
             </span>
@@ -376,7 +376,7 @@ export function PklLogbookForm({
             defaultValue={initialLogbook?.description ?? ''}
             onChange={(e) => setDescriptionLength(e.target.value.length)}
             placeholder="Jelaskan kegiatan yang dikerjakan hari ini, tools/teknologi yang digunakan, kendala, serta hasil yang dicapai..."
-            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-800 focus:border-[#23a455] focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-800 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           />
         </div>
 
@@ -388,7 +388,7 @@ export function PklLogbookForm({
                 Upload Dokumentasi Kegiatan (Opsional, maks. {MAX_IMAGES_PER_PROGRESS} foto)
               </label>
               <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
-                <Sparkles className="h-3 w-3 text-[#23a455]" />
+                <Sparkles className="h-3 w-3 text-brand" />
                 Format JPEG/PNG/WebP. Foto &gt; 1 MB otomatis dikompresi di browser.
               </p>
             </div>
@@ -397,7 +397,7 @@ export function PklLogbookForm({
               type="button"
               disabled={totalImagesCount >= MAX_IMAGES_PER_PROGRESS}
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-[#23a455] bg-[#eaf8ef]/60 px-3.5 py-2 text-xs font-semibold text-[#145e30] hover:bg-[#eaf8ef] disabled:opacity-50 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-brand bg-brand-light/60 px-3.5 py-2 text-xs font-semibold text-brand-dark hover:bg-brand-light disabled:opacity-50 transition-colors cursor-pointer"
             >
               <ImagePlus className="h-4 w-4" />
               Pilih Foto ({totalImagesCount}/{MAX_IMAGES_PER_PROGRESS})
@@ -452,9 +452,9 @@ export function PklLogbookForm({
                       )
                     }
                     placeholder="Keterangan foto (opsional)"
-                    className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-[#23a455] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                   />
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-slate-500">
                     Tersimpan · {formatFileSize(ev.fileSize)}
                   </p>
                 </div>
@@ -495,7 +495,7 @@ export function PklLogbookForm({
                       )
                     }
                     placeholder="Keterangan foto (opsional)"
-                    className="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700 focus:border-[#23a455] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                   />
                   <div className="text-[11px]">
                     {item.isCompressing ? (
@@ -505,7 +505,7 @@ export function PklLogbookForm({
                     ) : item.error ? (
                       <span className="text-red-600 font-medium">{item.error}</span>
                     ) : (
-                      <span className="text-slate-400">
+                      <span className="text-slate-500">
                         Siap unggah · {formatFileSize(item.file.size)}
                       </span>
                     )}
@@ -527,7 +527,7 @@ export function PklLogbookForm({
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#23a455] px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-[#1c8745] disabled:opacity-60 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-brand-hover disabled:opacity-60 transition-colors cursor-pointer"
         >
           {isEditMode ? <Save className="h-4 w-4" /> : <Send className="h-4 w-4" />}
           <span>

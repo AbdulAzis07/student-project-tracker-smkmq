@@ -9,6 +9,11 @@ import {
   ExternalLink,
 } from 'lucide-react'
 import { requireRole } from '@/lib/auth/session'
+import {
+  clampPage,
+  DEFAULT_PAGE_SIZE,
+  Pagination,
+} from '@/components/ui/pagination'
 import { createAdminClient } from '@/lib/supabase/server'
 import {
   APPROVAL_STATUS_META,
@@ -36,6 +41,7 @@ interface TeacherProjectsPageProps {
     platform?: string
     approval_status?: string
     status?: string
+    page?: string
   }>
 }
 
@@ -142,12 +148,39 @@ export default async function TeacherProjectsPage({
     return true
   })
 
+  // Paginasi: render maksimal DEFAULT_PAGE_SIZE project per halaman
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredProjects.length / DEFAULT_PAGE_SIZE)
+  )
+  const currentPage = clampPage(filters.page, totalPages)
+  const pagedProjects = filteredProjects.slice(
+    (currentPage - 1) * DEFAULT_PAGE_SIZE,
+    currentPage * DEFAULT_PAGE_SIZE
+  )
+  const buildPageHref = (pg: number) => {
+    const params = new URLSearchParams()
+    const active: Record<string, string> = {
+      q,
+      class_name: classFilter,
+      major: majorFilter,
+      project_type: typeFilter,
+      platform: platformFilter,
+      approval_status: approvalFilter,
+      status: statusFilter,
+    }
+    for (const [k, v] of Object.entries(active)) if (v) params.set(k, v)
+    if (pg > 1) params.set('page', String(pg))
+    const qs = params.toString()
+    return qs ? `/teacher/projects?${qs}` : '/teacher/projects'
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
-            <FolderKanban className="h-6 w-6 text-[#23a455]" />
+            <FolderKanban className="h-6 w-6 text-brand" />
             Semua Project Siswa
           </h2>
           <p className="mt-1 text-sm text-slate-600">
@@ -163,20 +196,22 @@ export default async function TeacherProjectsPage({
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="lg:col-span-2 relative">
-            <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search aria-hidden="true" className="h-4 w-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               name="q"
+              aria-label="Cari project, siswa, atau ketua"
               defaultValue={q}
               placeholder="Cari nama project atau nama siswa/ketua..."
-              className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+              className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
             />
           </div>
 
           <select
             name="class_name"
+            aria-label="Filter kelas"
             defaultValue={classFilter}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           >
             <option value="">Semua Kelas</option>
             {uniqueClasses.map((cls) => (
@@ -188,8 +223,9 @@ export default async function TeacherProjectsPage({
 
           <select
             name="major"
+            aria-label="Filter jurusan"
             defaultValue={majorFilter}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           >
             <option value="">Semua Jurusan</option>
             {uniqueMajors.map((mjr) => (
@@ -203,8 +239,9 @@ export default async function TeacherProjectsPage({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <select
             name="project_type"
+            aria-label="Filter jenis project"
             defaultValue={typeFilter}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           >
             <option value="">Semua Jenis Project</option>
             <option value="school">Project Sekolah</option>
@@ -213,8 +250,9 @@ export default async function TeacherProjectsPage({
 
           <select
             name="platform"
+            aria-label="Filter platform"
             defaultValue={platformFilter}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           >
             <option value="">Semua Platform</option>
             {PLATFORM_OPTIONS.slice(0, -1).map((plt) => (
@@ -226,8 +264,9 @@ export default async function TeacherProjectsPage({
 
           <select
             name="approval_status"
+            aria-label="Filter status persetujuan"
             defaultValue={approvalFilter}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           >
             <option value="">Semua Status Persetujuan</option>
             <option value="pending_members">Menunggu Anggota</option>
@@ -240,8 +279,9 @@ export default async function TeacherProjectsPage({
           <div className="flex items-center gap-2">
             <select
               name="status"
+              aria-label="Filter status pengerjaan"
               defaultValue={statusFilter}
-              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
             >
               <option value="">Semua Status Kerja</option>
               <option value="planned">Direncanakan</option>
@@ -251,7 +291,7 @@ export default async function TeacherProjectsPage({
             </select>
             <button
               type="submit"
-              className="rounded-xl bg-[#23a455] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1c8745] transition-colors shrink-0 cursor-pointer"
+              className="rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-hover transition-colors shrink-0 cursor-pointer"
             >
               Terapkan
             </button>
@@ -279,8 +319,8 @@ export default async function TeacherProjectsPage({
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
         {filteredProjects.length === 0 ? (
           <div className="p-12 text-center">
-            <div className="mx-auto h-12 w-12 rounded-2xl bg-[#eaf8ef] flex items-center justify-center mb-3">
-              <FolderKanban className="h-6 w-6 text-[#23a455]" />
+            <div className="mx-auto h-12 w-12 rounded-2xl bg-brand-light flex items-center justify-center mb-3">
+              <FolderKanban className="h-6 w-6 text-brand" />
             </div>
             <h3 className="text-base font-bold text-slate-900">
               Tidak ada project yang ditemukan
@@ -290,32 +330,96 @@ export default async function TeacherProjectsPage({
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <>
+          {/* Tampilan kartu untuk layar kecil (<640px) */}
+          <ul className="divide-y divide-slate-100 sm:hidden">
+            {pagedProjects.map((project) => {
+              const owner = profileMap.get(project.owner_id)
+              const otherMembers = (
+                projectMembersMap.get(project.id) ?? []
+              ).filter((m) => m.id !== project.owner_id)
+              const approvalMeta = APPROVAL_STATUS_META[project.approval_status]
+              const workMeta = WORK_STATUS_META[project.status]
+
+              return (
+                <li key={project.id} className="space-y-2.5 p-4">
+                  <div>
+                    <Link
+                      href={`/teacher/projects/${project.id}?from=projects`}
+                      className="-my-2.5 inline-block py-2.5 font-bold text-slate-900 hover:text-brand"
+                    >
+                      {project.name}
+                    </Link>
+                    <p className="mt-0.5 text-xs text-slate-600">
+                      {PROJECT_TYPE_LABELS[project.project_type]} ·{' '}
+                      {project.platform} ·{' '}
+                      {project.is_group ? 'Kelompok' : 'Individu'}
+                    </p>
+                  </div>
+                  <p className="text-sm text-slate-800">
+                    <span className="font-semibold">
+                      {owner?.full_name ?? 'Siswa'}
+                    </span>
+                    <span className="text-xs text-slate-600">
+                      {' '}
+                      · {owner?.class_name || '-'} · {owner?.major || '-'}
+                    </span>
+                  </p>
+                  {otherMembers.length > 0 && (
+                    <p className="text-xs text-slate-600">
+                      Anggota: {otherMembers.map((m) => m.full_name).join(', ')}
+                    </p>
+                  )}
+                  <div className="flex flex-wrap gap-1.5">
+                    <span
+                      className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${approvalMeta.badgeClass}`}
+                    >
+                      {approvalMeta.label}
+                    </span>
+                    <span
+                      className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${workMeta.badgeClass}`}
+                    >
+                      {workMeta.label}
+                    </span>
+                  </div>
+                  <Link
+                    href={`/teacher/projects/${project.id}?from=projects`}
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand"
+                  >
+                    Lihat Detail
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+
+          <div className="hidden overflow-x-auto sm:block">
             <table className="min-w-full divide-y divide-slate-200 text-sm">
               <thead className="bg-slate-50/80">
                 <tr>
-                  <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <th scope="col" className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Nama Project & Platform
                   </th>
-                  <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <th scope="col" className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Ketua / Anggota Tim
                   </th>
-                  <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <th scope="col" className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Tipe
                   </th>
-                  <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <th scope="col" className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Persetujuan
                   </th>
-                  <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <th scope="col" className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Pengerjaan
                   </th>
-                  <th className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <th scope="col" className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Aksi
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 bg-white">
-                {filteredProjects.map((project) => {
+                {pagedProjects.map((project) => {
                   const owner = profileMap.get(project.owner_id)
                   const otherMembers = (
                     projectMembersMap.get(project.id) ?? []
@@ -333,7 +437,7 @@ export default async function TeacherProjectsPage({
                       <td className="px-5 py-4">
                         <Link
                           href={`/teacher/projects/${project.id}?from=projects`}
-                          className="font-bold text-slate-900 hover:text-[#23a455] transition-colors"
+                          className="font-bold text-slate-900 hover:text-brand transition-colors"
                         >
                           {project.name}
                         </Link>
@@ -347,7 +451,7 @@ export default async function TeacherProjectsPage({
                               href={sourceUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[#145e30] bg-[#eaf8ef] px-2 py-0.5 rounded-md hover:underline font-semibold"
+                              className="inline-flex items-center gap-1 text-brand-dark bg-brand-light px-2 py-0.5 rounded-md hover:underline font-semibold"
                             >
                               <ExternalLink className="h-3 w-3" />
                               Sumber Lomba
@@ -358,7 +462,7 @@ export default async function TeacherProjectsPage({
                               href={project.result_url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[#23a455] hover:underline font-medium"
+                              className="inline-flex items-center gap-1 text-brand hover:underline font-medium"
                             >
                               <ExternalLink className="h-3 w-3" />
                               Link Hasil
@@ -379,7 +483,7 @@ export default async function TeacherProjectsPage({
                             {otherMembers.map((member) => (
                               <span
                                 key={member.id}
-                                className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700"
+                                className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
                               >
                                 + {member.full_name}
                               </span>
@@ -392,12 +496,12 @@ export default async function TeacherProjectsPage({
                         <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
                           {project.is_group ? (
                             <>
-                              <Users className="h-3.5 w-3.5 text-[#23a455]" />
+                              <Users className="h-3.5 w-3.5 text-brand" />
                               Kelompok
                             </>
                           ) : (
                             <>
-                              <User className="h-3.5 w-3.5 text-[#23a455]" />
+                              <User className="h-3.5 w-3.5 text-brand" />
                               Individu
                             </>
                           )}
@@ -423,7 +527,7 @@ export default async function TeacherProjectsPage({
                       <td className="px-5 py-4 whitespace-nowrap text-right">
                         <Link
                           href={`/teacher/projects/${project.id}?from=projects`}
-                          className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#23a455] hover:text-[#23a455] transition-colors"
+                          className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand transition-colors"
                         >
                           Detail
                           <ChevronRight className="h-3.5 w-3.5" />
@@ -435,6 +539,15 @@ export default async function TeacherProjectsPage({
               </tbody>
             </table>
           </div>
+
+          <Pagination
+            page={currentPage}
+            totalPages={totalPages}
+            totalItems={filteredProjects.length}
+            buildHref={buildPageHref}
+            itemLabel="project"
+          />
+          </>
         )}
       </div>
     </div>

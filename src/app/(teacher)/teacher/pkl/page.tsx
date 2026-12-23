@@ -49,11 +49,11 @@ export default async function TeacherPklPage() {
         <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">Siswa Aktif Mengisi</span>
-            <Users className="h-4 w-4 text-[#23a455]" />
+            <Users className="h-4 w-4 text-brand" />
           </div>
           <p className="mt-2 text-2xl font-bold text-slate-900">
             {activeStudentsCount}{' '}
-            <span className="text-xs font-normal text-slate-400">
+            <span className="text-xs font-normal text-slate-500">
               / {(grade12Students ?? []).length} Kelas XII
             </span>
           </p>
@@ -70,7 +70,7 @@ export default async function TeacherPklPage() {
         <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">Terverifikasi</span>
-            <CheckCircle2 className="h-4 w-4 text-[#23a455]" />
+            <CheckCircle2 className="h-4 w-4 text-brand" />
           </div>
           <p className="mt-2 text-2xl font-bold text-slate-900">{approvedCount}</p>
         </div>

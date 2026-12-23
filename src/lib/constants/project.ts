@@ -47,7 +47,7 @@ export const APPROVAL_STATUS_META: Record<
   approved: {
     label: 'Disetujui (Aktif)',
     description: 'Project telah disetujui Guru dan siap menerima progres.',
-    badgeClass: 'bg-[#eaf8ef] text-[#145e30] border-[#23a455]/30',
+    badgeClass: 'bg-brand-light text-brand-dark border-brand/30',
   },
   rejected: {
     label: 'Ditolak',
@@ -70,7 +70,7 @@ export const WORK_STATUS_META: Record<
   },
   completed: {
     label: 'Selesai',
-    badgeClass: 'bg-[#eaf8ef] text-[#145e30] border-[#23a455]/30',
+    badgeClass: 'bg-brand-light text-brand-dark border-brand/30',
   },
   on_hold: {
     label: 'Ditunda',
@@ -88,7 +88,7 @@ export const INVITATION_STATUS_META: Record<
   },
   accepted: {
     label: 'Disetujui',
-    badgeClass: 'bg-[#eaf8ef] text-[#145e30] border-[#23a455]/30',
+    badgeClass: 'bg-brand-light text-brand-dark border-brand/30',
   },
   declined: {
     label: 'Ditolak',
@@ -106,7 +106,7 @@ export const PROGRESS_REVIEW_STATUS_META: Record<
   },
   approved: {
     label: 'Terverifikasi Guru',
-    badgeClass: 'bg-[#eaf8ef] text-[#145e30] border-[#23a455]/30',
+    badgeClass: 'bg-brand-light text-brand-dark border-brand/30',
   },
   revision_requested: {
     label: 'Perlu Revisi Laporan',

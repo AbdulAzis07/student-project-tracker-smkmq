@@ -95,7 +95,7 @@ export default async function StudentProjectsPage({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
-            <FolderKanban className="h-6 w-6 text-[#23a455]" />
+            <FolderKanban className="h-6 w-6 text-brand" />
             Project Saya & Kelompok
           </h2>
           <p className="mt-1 text-sm text-slate-600">
@@ -105,7 +105,7 @@ export default async function StudentProjectsPage({
 
         <Link
           href="/dashboard/projects/new"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#23a455] px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#1c8745] transition-colors"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-brand-hover transition-colors"
         >
           <PlusCircle className="h-4 w-4" />
           Ajukan Project Baru
@@ -118,20 +118,20 @@ export default async function StudentProjectsPage({
         className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3"
       >
         <div className="lg:col-span-2 relative">
-          <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="h-4 w-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             name="q"
             defaultValue={q}
             placeholder="Cari nama project..."
-            className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+            className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           />
         </div>
 
         <select
           name="project_type"
           defaultValue={typeFilter}
-          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
         >
           <option value="">Semua Jenis</option>
           <option value="school">Project Sekolah</option>
@@ -141,7 +141,7 @@ export default async function StudentProjectsPage({
         <select
           name="platform"
           defaultValue={platformFilter}
-          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
         >
           <option value="">Semua Platform</option>
           {PLATFORM_OPTIONS.slice(0, -1).map((plt) => (
@@ -154,7 +154,7 @@ export default async function StudentProjectsPage({
         <select
           name="approval_status"
           defaultValue={approvalFilter}
-          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
         >
           <option value="">Status Persetujuan</option>
           <option value="pending_members">Menunggu Anggota</option>
@@ -168,7 +168,7 @@ export default async function StudentProjectsPage({
           <select
             name="status"
             defaultValue={statusFilter}
-            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           >
             <option value="">Status Kerja</option>
             <option value="planned">Direncanakan</option>
@@ -178,7 +178,7 @@ export default async function StudentProjectsPage({
           </select>
           <button
             type="submit"
-            className="rounded-xl bg-[#23a455] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1c8745] transition-colors shrink-0 cursor-pointer"
+            className="rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-hover transition-colors shrink-0 cursor-pointer"
           >
             Cari
           </button>
@@ -188,8 +188,8 @@ export default async function StudentProjectsPage({
       {/* Daftar Card Project */}
       {projectList.length === 0 ? (
         <div className="bg-white rounded-2xl border border-slate-200/80 p-12 text-center shadow-xs">
-          <div className="mx-auto h-12 w-12 rounded-2xl bg-[#eaf8ef] flex items-center justify-center mb-3">
-            <FolderKanban className="h-6 w-6 text-[#23a455]" />
+          <div className="mx-auto h-12 w-12 rounded-2xl bg-brand-light flex items-center justify-center mb-3">
+            <FolderKanban className="h-6 w-6 text-brand" />
           </div>
           <h3 className="text-base font-bold text-slate-900">
             Belum ada project yang ditemukan
@@ -199,7 +199,7 @@ export default async function StudentProjectsPage({
           </p>
           <Link
             href="/dashboard/projects/new"
-            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#23a455] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#1c8745] transition-colors"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-xs font-semibold text-white hover:bg-brand-hover transition-colors"
           >
             <PlusCircle className="h-4 w-4" />
             Ajukan Project Sekarang
@@ -215,7 +215,7 @@ export default async function StudentProjectsPage({
             return (
               <div
                 key={project.id}
-                className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs hover:border-[#23a455]/60 transition-colors flex flex-col justify-between gap-4"
+                className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs hover:border-brand/60 transition-colors flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -223,12 +223,12 @@ export default async function StudentProjectsPage({
                       <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
                         {project.is_group ? (
                           <>
-                            <Users className="h-3.5 w-3.5 text-[#23a455]" />
+                            <Users className="h-3.5 w-3.5 text-brand" />
                             Kelompok
                           </>
                         ) : (
                           <>
-                            <User className="h-3.5 w-3.5 text-[#23a455]" />
+                            <User className="h-3.5 w-3.5 text-brand" />
                             Individu
                           </>
                         )}
@@ -249,7 +249,7 @@ export default async function StudentProjectsPage({
                   <div>
                     <Link
                       href={`/dashboard/projects/${project.id}`}
-                      className="text-base font-bold text-slate-900 hover:text-[#23a455] transition-colors"
+                      className="text-base font-bold text-slate-900 hover:text-brand transition-colors"
                     >
                       {project.name}
                     </Link>
@@ -277,7 +277,7 @@ export default async function StudentProjectsPage({
                         href={project.result_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-[#23a455]"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-brand"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                         Demo
@@ -285,7 +285,7 @@ export default async function StudentProjectsPage({
                     )}
                     <Link
                       href={`/dashboard/projects/${project.id}`}
-                      className="inline-flex items-center gap-1 rounded-xl bg-[#eaf8ef] px-3 py-1.5 text-xs font-semibold text-[#145e30] hover:bg-[#23a455] hover:text-white transition-colors"
+                      className="inline-flex items-center gap-1 rounded-xl bg-brand-light px-3 py-1.5 text-xs font-semibold text-brand-dark hover:bg-brand hover:text-white transition-colors"
                     >
                       Detail
                       <ChevronRight className="h-3.5 w-3.5" />

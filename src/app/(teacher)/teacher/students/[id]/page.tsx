@@ -78,7 +78,7 @@ export default async function TeacherStudentDetailPage({
       <div>
         <Link
           href="/teacher/students"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#23a455] hover:underline mb-2"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline mb-2"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Kembali ke Daftar Siswa
@@ -94,8 +94,8 @@ export default async function TeacherStudentDetailPage({
               · Email: <span className="font-mono text-xs">{email}</span>
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf8ef] border border-[#23a455]/30 px-3 py-1 text-xs font-semibold text-[#145e30]">
-            <UserCheck className="h-3.5 w-3.5 text-[#23a455]" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-light border border-brand/30 px-3 py-1 text-xs font-semibold text-brand-dark">
+            <UserCheck className="h-3.5 w-3.5 text-brand" />
             Role: Student
           </span>
         </div>
@@ -110,7 +110,7 @@ export default async function TeacherStudentDetailPage({
           <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <FolderKanban className="h-5 w-5 text-[#23a455]" />
+                <FolderKanban className="h-5 w-5 text-brand" />
                 Daftar Project Siswa ({studentProjects.length})
               </h3>
             </div>
@@ -134,16 +134,16 @@ export default async function TeacherStudentDetailPage({
                     return (
                       <div
                         key={project.id}
-                        className="rounded-xl border border-slate-200 p-4 hover:border-[#23a455]/50 transition-colors"
+                        className="rounded-xl border border-slate-200 p-4 hover:border-brand/50 transition-colors"
                       >
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div>
                             <Link
                               href={`/teacher/projects/${project.id}`}
-                              className="text-sm font-bold text-slate-900 hover:text-[#23a455] inline-flex items-center gap-1.5"
+                              className="text-sm font-bold text-slate-900 hover:text-brand inline-flex items-center gap-1.5"
                             >
                               {project.name}
-                              <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
+                              <ExternalLink className="h-3.5 w-3.5 text-slate-500" />
                             </Link>
                             <p className="mt-0.5 text-xs text-slate-500">
                               {PROJECT_TYPE_LABELS[project.project_type]} ·{' '}
@@ -155,24 +155,24 @@ export default async function TeacherStudentDetailPage({
                           </div>
 
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">
+                            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
                               Peran:{' '}
                               {member_role === 'leader' ? 'Ketua' : 'Anggota'}
                             </span>
                             {member_role === 'member' && (
                               <span
-                                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${inviteMeta.badgeClass}`}
+                                className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${inviteMeta.badgeClass}`}
                               >
                                 Undangan: {inviteMeta.label}
                               </span>
                             )}
                             <span
-                              className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${approvalMeta.badgeClass}`}
+                              className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${approvalMeta.badgeClass}`}
                             >
                               {approvalMeta.label}
                             </span>
                             <span
-                              className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${workMeta.badgeClass}`}
+                              className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${workMeta.badgeClass}`}
                             >
                               {workMeta.label}
                             </span>

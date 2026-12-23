@@ -68,7 +68,10 @@ export function StudentNav({
   ]
 
   return (
-    <nav className="border-t border-slate-100 bg-white">
+    <nav
+      aria-label="Navigasi utama"
+      className="border-t border-slate-100 bg-white"
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-1 overflow-x-auto py-2">
         {links.map((item) => {
           const Icon = item.icon
@@ -85,9 +88,10 @@ export function StudentNav({
               key={item.href}
               href={item.href}
               prefetch={true}
-              className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
+              aria-current={isActive ? 'page' : undefined}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
                 isActive
-                  ? 'bg-[#23a455] text-white shadow-xs'
+                  ? 'bg-brand text-white shadow-xs'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
               }`}
             >
@@ -97,7 +101,7 @@ export function StudentNav({
                 <span
                   className={`ml-0.5 inline-flex items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold leading-none ${
                     isActive
-                      ? 'bg-white text-[#23a455]'
+                      ? 'bg-white text-brand'
                       : 'bg-amber-100 text-amber-800'
                   }`}
                 >

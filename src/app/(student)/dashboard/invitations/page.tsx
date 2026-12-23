@@ -70,7 +70,7 @@ export default async function StudentInvitationsPage() {
     <div className="space-y-6">
       <div>
         <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
-          <MailCheck className="h-6 w-6 text-[#23a455]" />
+          <MailCheck className="h-6 w-6 text-brand" />
           Undangan Project Kelompok
         </h2>
         <p className="mt-1 text-sm text-slate-600">
@@ -80,8 +80,8 @@ export default async function StudentInvitationsPage() {
 
       {items.length === 0 ? (
         <div className="bg-white rounded-2xl border border-slate-200/80 p-12 text-center shadow-xs">
-          <div className="mx-auto h-12 w-12 rounded-2xl bg-[#eaf8ef] flex items-center justify-center mb-3">
-            <Users className="h-6 w-6 text-[#23a455]" />
+          <div className="mx-auto h-12 w-12 rounded-2xl bg-brand-light flex items-center justify-center mb-3">
+            <Users className="h-6 w-6 text-brand" />
           </div>
           <h3 className="text-base font-bold text-slate-900">
             Tidak ada undangan kelompok
@@ -127,10 +127,10 @@ export default async function StudentInvitationsPage() {
                     {invitation_status !== 'declined' ? (
                       <Link
                         href={`/dashboard/projects/${project.id}`}
-                        className="text-base font-bold text-slate-900 hover:text-[#23a455] inline-flex items-center gap-1.5"
+                        className="text-base font-bold text-slate-900 hover:text-brand inline-flex items-center gap-1.5"
                       >
                         {project.name}
-                        <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
+                        <ExternalLink className="h-3.5 w-3.5 text-slate-500" />
                       </Link>
                     ) : (
                       <span className="text-base font-bold text-slate-700">
@@ -167,7 +167,7 @@ export default async function StudentInvitationsPage() {
                         />
                         <button
                           type="submit"
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-[#23a455] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1c8745] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover transition-colors cursor-pointer"
                         >
                           <Check className="h-4 w-4" />
                           Terima Undangan
@@ -204,7 +204,7 @@ export default async function StudentInvitationsPage() {
                       <input type="hidden" name="decision" value="accepted" />
                       <button
                         type="submit"
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#23a455] bg-[#eaf8ef] px-3.5 py-2 text-xs font-semibold text-[#145e30] hover:bg-[#23a455] hover:text-white transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-brand bg-brand-light px-3.5 py-2 text-xs font-semibold text-brand-dark hover:bg-brand hover:text-white transition-colors cursor-pointer"
                       >
                         <Check className="h-4 w-4" />
                         Ubah Jadi Terima
@@ -213,7 +213,7 @@ export default async function StudentInvitationsPage() {
                   ) : invitation_status === 'accepted' ? (
                     <Link
                       href={`/dashboard/projects/${project.id}`}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-[#23a455] hover:text-[#23a455] transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand transition-colors"
                     >
                       Buka Detail Project
                     </Link>

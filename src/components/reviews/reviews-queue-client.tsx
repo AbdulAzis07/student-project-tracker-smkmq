@@ -1,7 +1,8 @@
 'use client'
 
-import { useCallback, useEffect, useState, useTransition } from 'react'
+import { useCallback, useState, useTransition } from 'react'
 import Link from 'next/link'
+import { Dialog } from '@/components/ui/dialog'
 import { useRouter } from 'next/navigation'
 import {
   bulkApproveCompleteProgressAction,
@@ -156,24 +157,6 @@ export function ReviewsQueueClient({
     router.refresh()
   }
 
-  // Tutup drawer dengan tombol Escape
-  useEffect(() => {
-    if (activeIndex === null) return
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (lightboxImage) {
-          setLightboxImage(null)
-        } else {
-          setActiveIndex(null)
-          setDrawerDetail(null)
-          router.refresh()
-        }
-      }
-    }
-    window.addEventListener('keydown', handleKey)
-    return () => window.removeEventListener('keydown', handleKey)
-  }, [activeIndex, lightboxImage, router])
-
   const handleDrawerSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (!activeItem || !drawerDetail?.item) return
@@ -264,7 +247,7 @@ export function ReviewsQueueClient({
       {(activeTab === 'pending' || items.length > 0) && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 shadow-xs">
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
-            <ClipboardCheck className="h-4 w-4 text-[#23a455]" />
+            <ClipboardCheck className="h-4 w-4 text-brand" />
             <span>
               Klik <strong>Periksa &amp; Verifikasi</strong> untuk memeriksa
               bukti gambar dan memutuskan langsung di halaman ini tanpa
@@ -277,7 +260,7 @@ export function ReviewsQueueClient({
               <button
                 type="button"
                 onClick={() => openDrawerAt(0)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#23a455] bg-[#eaf8ef] px-3.5 py-2 text-xs font-bold text-[#145e30] hover:bg-[#23a455] hover:text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-brand bg-brand-light px-3.5 py-2 text-xs font-bold text-brand-dark hover:bg-brand hover:text-white transition-colors cursor-pointer"
               >
                 <Eye className="h-3.5 w-3.5" />
                 Mulai Periksa Berurutan
@@ -288,7 +271,7 @@ export function ReviewsQueueClient({
               <button
                 type="button"
                 onClick={() => setBulkModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#23a455] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#1c8745] transition-colors shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white hover:bg-brand-hover transition-colors shadow-xs cursor-pointer"
               >
                 <CheckCheck className="h-4 w-4" />
                 Setujui Semua yang Lengkap ({remainingEligibleCount})
@@ -301,15 +284,16 @@ export function ReviewsQueueClient({
       {/* Notifikasi Hasil Persetujuan Massal */}
       {bulkMessage && (
         <div
+          role={bulkMessage.type === 'success' ? 'status' : 'alert'}
           className={`rounded-2xl border p-4 flex items-start justify-between gap-3 text-xs sm:text-sm ${
             bulkMessage.type === 'success'
-              ? 'bg-[#eaf8ef] border-[#23a455]/30 text-[#145e30]'
+              ? 'bg-brand-light border-brand/30 text-brand-dark'
               : 'bg-red-50 border-red-200 text-red-800'
           }`}
         >
           <div className="flex items-start gap-2.5">
             {bulkMessage.type === 'success' ? (
-              <CheckCircle2 className="h-4 w-4 text-[#23a455] shrink-0 mt-0.5" />
+              <CheckCircle2 className="h-4 w-4 text-brand shrink-0 mt-0.5" />
             ) : (
               <AlertCircle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
             )}
@@ -318,7 +302,7 @@ export function ReviewsQueueClient({
           <button
             type="button"
             onClick={() => setBulkMessage(null)}
-            className="text-slate-400 hover:text-slate-700 cursor-pointer"
+            className="text-slate-500 hover:text-slate-700 cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -348,28 +332,28 @@ export function ReviewsQueueClient({
             return (
               <div
                 key={u.id}
-                className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs hover:border-[#23a455]/40 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs hover:border-brand/40 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4"
               >
                 <div className="space-y-2 min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       href={`/teacher/projects/${u.project_id}?from=reviews`}
-                      className="text-base font-bold text-slate-900 hover:text-[#23a455] transition-colors"
+                      className="-my-2.5 inline-block py-2.5 text-base font-bold text-slate-900 hover:text-brand transition-colors"
                     >
                       {u.project_name}
                     </Link>
                     <span
-                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${reviewMeta.badgeClass}`}
+                      className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${reviewMeta.badgeClass}`}
                     >
                       {reviewMeta.label}
                     </span>
                     <span
-                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${workMeta.badgeClass}`}
+                      className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${workMeta.badgeClass}`}
                     >
                       Status Kerja: {workMeta.label}
                     </span>
                     {u.revision_meta && (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-800">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-800">
                         <History className="h-3 w-3 text-indigo-600" />
                         Direvisi
                         {u.revision_meta.revisionCount > 1
@@ -391,21 +375,21 @@ export function ReviewsQueueClient({
 
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-500 pt-1">
                     <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
-                      <User className="h-3.5 w-3.5 text-[#23a455]" />
+                      <User className="h-3.5 w-3.5 text-brand" />
                       {u.student_name} ({u.student_class} · {u.student_major})
                     </span>
                     <span
                       className={`inline-flex items-center gap-1.5 font-medium ${
                         u.evidence_count > 0
-                          ? 'text-[#145e30]'
-                          : 'text-slate-400'
+                          ? 'text-brand-dark'
+                          : 'text-slate-500'
                       }`}
                     >
                       <ImageIcon className="h-3.5 w-3.5" />
                       {u.evidence_count} Bukti Gambar
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-slate-400" />
+                      <Calendar className="h-3.5 w-3.5 text-slate-500" />
                       {formatDateTimeWIB(u.created_at)}
                     </span>
                   </div>
@@ -415,14 +399,14 @@ export function ReviewsQueueClient({
                   <button
                     type="button"
                     onClick={() => openDrawerAt(idx)}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#23a455] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#1c8745] transition-colors shadow-xs cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-hover transition-colors shadow-xs cursor-pointer"
                   >
                     <Eye className="h-4 w-4" />
                     Periksa &amp; Verifikasi
                   </button>
                   <Link
                     href={`/teacher/projects/${u.project_id}?from=reviews`}
-                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 hover:border-[#23a455] hover:text-[#23a455] transition-colors"
+                    className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand transition-colors"
                   >
                     Project
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -436,19 +420,18 @@ export function ReviewsQueueClient({
 
       {/* SLIDE-OVER DRAWER VERIFIKASI LANGSUNG */}
       {activeIndex !== null && activeItem && (
-        <div
-          onClick={closeDrawer}
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex justify-end"
+        <Dialog
+          label="Verifikasi laporan progres"
+          initialFocus="panel"
+          onClose={closeDrawer}
+          overlayClassName="justify-end"
+          panelClassName="w-full max-w-2xl bg-white h-full shadow-2xl flex flex-col overflow-hidden"
         >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl bg-white h-full shadow-2xl flex flex-col overflow-hidden"
-          >
             {/* Header Drawer */}
             <div className="px-5 py-4 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between gap-3 shrink-0">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center rounded-md bg-[#eaf8ef] px-2 py-0.5 text-[11px] font-bold text-[#145e30]">
+                  <span className="inline-flex items-center rounded-md bg-brand-light px-2 py-0.5 text-xs font-bold text-brand-dark">
                     Item {activeIndex + 1} / {items.length}
                   </span>
                   <span className="text-xs font-semibold text-slate-500 truncate">
@@ -466,7 +449,7 @@ export function ReviewsQueueClient({
                   disabled={activeIndex <= 0}
                   onClick={() => openDrawerAt(activeIndex - 1)}
                   title="Laporan Sebelumnya"
-                  className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#23a455] hover:text-[#23a455] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">Sebelumnya</span>
@@ -476,7 +459,7 @@ export function ReviewsQueueClient({
                   disabled={activeIndex >= items.length - 1}
                   onClick={() => openDrawerAt(activeIndex + 1)}
                   title="Laporan Berikutnya"
-                  className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#23a455] hover:text-[#23a455] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <span className="hidden sm:inline">Berikutnya</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -487,7 +470,7 @@ export function ReviewsQueueClient({
                   aria-label="Tutup panel"
                   className="rounded-xl border border-slate-200 bg-white p-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer ml-1"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -496,7 +479,7 @@ export function ReviewsQueueClient({
             <div className="flex-1 overflow-y-auto p-5 space-y-5">
               {drawerLoading ? (
                 <div className="py-16 flex flex-col items-center justify-center gap-3 text-slate-500">
-                  <Loader2 className="h-7 w-7 animate-spin text-[#23a455]" />
+                  <Loader2 className="h-7 w-7 animate-spin text-brand" />
                   <p className="text-xs font-medium">
                     Memuat detail laporan dan bukti gambar privat...
                   </p>
@@ -514,7 +497,7 @@ export function ReviewsQueueClient({
                   <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                        className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                           PROGRESS_REVIEW_STATUS_META[
                             localStatusMap[drawerDetail.item.id] ??
                               drawerDetail.item.review_status
@@ -529,7 +512,7 @@ export function ReviewsQueueClient({
                         }
                       </span>
                       <span
-                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                        className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                           WORK_STATUS_META[drawerDetail.item.status].badgeClass
                         }`}
                       >
@@ -537,7 +520,7 @@ export function ReviewsQueueClient({
                         {WORK_STATUS_META[drawerDetail.item.status].label}
                       </span>
                       {drawerDetail.item.revision_meta && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-800">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-800">
                           <History className="h-3 w-3 text-indigo-600" />
                           Direvisi (
                           {drawerDetail.item.revision_meta.revisionCount}x) ·{' '}
@@ -566,7 +549,7 @@ export function ReviewsQueueClient({
                     <div className="pt-1">
                       <Link
                         href={`/teacher/projects/${drawerDetail.item.project_id}?from=reviews`}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#23a455] hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline"
                       >
                         Buka halaman penuh project ({drawerDetail.project?.name})
                         <ExternalLink className="h-3 w-3" />
@@ -582,7 +565,7 @@ export function ReviewsQueueClient({
                           <GitCompareArrows className="h-4 w-4 text-indigo-600" />
                           Laporan Ini Direvisi — Perbandingan Isi Lama vs Baru
                         </span>
-                        <span className="text-[11px] font-medium text-indigo-700">
+                        <span className="text-xs font-medium text-indigo-700">
                           Kirim ulang:{' '}
                           {formatDateTimeWIB(
                             drawerDetail.item.revision_meta.revisedAt
@@ -592,7 +575,7 @@ export function ReviewsQueueClient({
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className="rounded-xl border border-red-200 bg-white p-3 space-y-1.5">
-                          <span className="inline-block rounded bg-red-50 px-2 py-0.5 text-[10px] font-bold uppercase text-red-700">
+                          <span className="inline-block rounded bg-red-50 px-2 py-0.5 text-xs font-bold uppercase text-red-700">
                             Versi Sebelumnya
                           </span>
                           <p className="text-xs font-bold text-slate-700">
@@ -606,8 +589,8 @@ export function ReviewsQueueClient({
                           </p>
                         </div>
 
-                        <div className="rounded-xl border border-[#23a455]/40 bg-white p-3 space-y-1.5">
-                          <span className="inline-block rounded bg-[#eaf8ef] px-2 py-0.5 text-[10px] font-bold uppercase text-[#145e30]">
+                        <div className="rounded-xl border border-brand/40 bg-white p-3 space-y-1.5">
+                          <span className="inline-block rounded bg-brand-light px-2 py-0.5 text-xs font-bold uppercase text-brand-dark">
                             Versi Terbaru
                           </span>
                           <p className="text-xs font-bold text-slate-900">
@@ -634,7 +617,7 @@ export function ReviewsQueueClient({
                   {/* Galeri Bukti Gambar */}
                   <div className="space-y-2.5">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                      <FileImage className="h-4 w-4 text-[#23a455]" />
+                      <FileImage className="h-4 w-4 text-brand" />
                       Bukti Gambar ({drawerDetail.item.evidence.length})
                     </h4>
 
@@ -672,13 +655,13 @@ export function ReviewsQueueClient({
                                     className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
                                   >
                                     <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/95 px-3 py-1.5 text-xs font-bold text-slate-900 shadow-sm">
-                                      <Eye className="h-3.5 w-3.5 text-[#23a455]" />
+                                      <Eye className="h-3.5 w-3.5 text-brand" />
                                       Perbesar
                                     </span>
                                   </button>
                                 </>
                               ) : (
-                                <div className="h-full w-full flex items-center justify-center text-xs text-slate-400">
+                                <div className="h-full w-full flex items-center justify-center text-xs text-slate-500">
                                   Gambar tidak tersedia
                                 </div>
                               )}
@@ -689,7 +672,7 @@ export function ReviewsQueueClient({
                                   {ev.caption}
                                 </p>
                               )}
-                              <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono">
+                              <div className="flex items-center justify-between text-xs text-slate-500 font-mono">
                                 <span>
                                   {ev.mime_type
                                     .replace('image/', '')
@@ -721,7 +704,7 @@ export function ReviewsQueueClient({
                               <span
                                 className={`font-bold ${
                                   r.decision === 'approved'
-                                    ? 'text-[#145e30]'
+                                    ? 'text-brand-dark'
                                     : 'text-orange-700'
                                 }`}
                               >
@@ -729,7 +712,7 @@ export function ReviewsQueueClient({
                                   ? 'Disetujui Guru'
                                   : 'Diminta Revisi'}
                               </span>
-                              <span className="text-[11px] text-slate-400">
+                              <span className="text-xs text-slate-500">
                                 {formatDateTimeWIB(r.created_at)}
                               </span>
                             </div>
@@ -751,10 +734,10 @@ export function ReviewsQueueClient({
             {!drawerLoading && drawerDetail?.item && (
               <form
                 onSubmit={handleDrawerSubmit}
-                className="border-t border-slate-200 bg-[#eaf8ef]/40 p-4 sm:p-5 space-y-3 shrink-0"
+                className="border-t border-slate-200 bg-brand-light/40 p-4 sm:p-5 space-y-3 shrink-0"
               >
                 {actionError && (
-                  <div className="rounded-xl bg-red-50 border border-red-200 p-3 space-y-2 text-xs text-red-700">
+                  <div role="alert" className="rounded-xl bg-red-50 border border-red-200 p-3 space-y-2 text-xs text-red-700">
                     <div className="flex items-start gap-2">
                       <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                       <span>{actionError}</span>
@@ -773,8 +756,8 @@ export function ReviewsQueueClient({
                 )}
 
                 {actionSuccess && (
-                  <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5 flex items-center gap-2 text-xs font-semibold text-emerald-800">
-                    <CheckCircle2 className="h-4 w-4 text-[#23a455] shrink-0" />
+                  <div role="status" className="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5 flex items-center gap-2 text-xs font-semibold text-emerald-800">
+                    <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
                     <span>{actionSuccess}</span>
                   </div>
                 )}
@@ -783,7 +766,7 @@ export function ReviewsQueueClient({
                   <label
                     className={`flex items-center gap-2.5 rounded-xl border p-2.5 cursor-pointer text-xs font-bold transition-colors ${
                       decision === 'approved'
-                        ? 'border-[#23a455] bg-white text-[#145e30] ring-1 ring-[#23a455] shadow-xs'
+                        ? 'border-brand bg-white text-brand-dark ring-1 ring-brand shadow-xs'
                         : 'border-slate-200 bg-white/80 text-slate-700 hover:bg-white'
                     }`}
                   >
@@ -793,9 +776,9 @@ export function ReviewsQueueClient({
                       value="approved"
                       checked={decision === 'approved'}
                       onChange={() => setDecision('approved')}
-                      className="accent-[#23a455] h-4 w-4"
+                      className="accent-brand h-4 w-4"
                     />
-                    <CheckCircle2 className="h-4 w-4 text-[#23a455]" />
+                    <CheckCircle2 className="h-4 w-4 text-brand" />
                     Setujui Progres Ini
                   </label>
 
@@ -821,6 +804,7 @@ export function ReviewsQueueClient({
 
                 <textarea
                   rows={2}
+                  aria-label="Catatan guru untuk siswa"
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   required={decision === 'revision_requested'}
@@ -829,7 +813,7 @@ export function ReviewsQueueClient({
                       ? 'Tuliskan alasan revisi dan bagian yang harus diperbaiki siswa (wajib min. 5 karakter)...'
                       : 'Catatan tambahan untuk siswa (opsional)...'
                   }
-                  className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+                  className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                 />
 
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -838,7 +822,7 @@ export function ReviewsQueueClient({
                       type="checkbox"
                       checked={autoNext}
                       onChange={(e) => setAutoNext(e.target.checked)}
-                      className="accent-[#23a455] rounded h-3.5 w-3.5"
+                      className="accent-brand rounded h-3.5 w-3.5"
                     />
                     Otomatis buka laporan berikutnya setelah disimpan
                   </label>
@@ -849,7 +833,7 @@ export function ReviewsQueueClient({
                     className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold text-white transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                       decision === 'revision_requested'
                         ? 'bg-orange-600 hover:bg-orange-700'
-                        : 'bg-[#23a455] hover:bg-[#1c8745]'
+                        : 'bg-brand hover:bg-brand-hover'
                     }`}
                   >
                     <Send className="h-3.5 w-3.5" />
@@ -864,32 +848,33 @@ export function ReviewsQueueClient({
                 </div>
               </form>
             )}
-          </div>
-        </div>
+        </Dialog>
       )}
 
       {/* MODAL KONFIRMASI SETUJUI MASSAL */}
       {bulkModalOpen && (
-        <div
-          onClick={() => !isBulkPending && setBulkModalOpen(false)}
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
+        <Dialog
+          labelledBy="bulk-approve-title"
+          onClose={() => setBulkModalOpen(false)}
+          disableClose={isBulkPending}
+          panelClassName="w-full max-w-lg rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden"
         >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden"
-          >
             <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-              <h3 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-                <CheckCheck className="h-5 w-5 text-[#23a455]" />
+              <h3
+                id="bulk-approve-title"
+                className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2"
+              >
+                <CheckCheck className="h-5 w-5 text-brand" />
                 Konfirmasi Setujui Massal ({remainingEligibleCount} Laporan)
               </h3>
               <button
                 type="button"
                 disabled={isBulkPending}
                 onClick={() => setBulkModalOpen(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 cursor-pointer"
+                aria-label="Tutup dialog"
+                className="rounded-lg p-1 text-slate-500 hover:bg-slate-100 cursor-pointer"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
@@ -932,11 +917,11 @@ export function ReviewsQueueClient({
                         <p className="font-bold text-slate-800 truncate">
                           {it.student_name} — {it.project_name}
                         </p>
-                        <p className="text-[11px] text-slate-500 truncate">
+                        <p className="text-xs text-slate-500 truncate">
                           {it.title}
                         </p>
                       </div>
-                      <span className="shrink-0 rounded-full bg-[#eaf8ef] px-2 py-0.5 text-[10px] font-bold text-[#145e30]">
+                      <span className="shrink-0 rounded-full bg-brand-light px-2 py-0.5 text-xs font-bold text-brand-dark">
                         {it.evidence_count} gambar
                       </span>
                     </div>
@@ -948,6 +933,7 @@ export function ReviewsQueueClient({
               <button
                 type="button"
                 disabled={isBulkPending}
+                data-autofocus
                 onClick={() => setBulkModalOpen(false)}
                 className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
               >
@@ -957,7 +943,7 @@ export function ReviewsQueueClient({
                 type="button"
                 disabled={isBulkPending || remainingEligibleCount === 0}
                 onClick={handleBulkApprove}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#23a455] px-4 py-2 text-xs font-bold text-white hover:bg-[#1c8745] disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white hover:bg-brand-hover disabled:opacity-50 cursor-pointer"
               >
                 <CheckCheck className="h-4 w-4" />
                 {isBulkPending
@@ -965,20 +951,18 @@ export function ReviewsQueueClient({
                   : `Ya, Setujui ${remainingEligibleCount} Laporan`}
               </button>
             </div>
-          </div>
-        </div>
+        </Dialog>
       )}
 
       {/* MODAL LIGHTBOX PERBESAR GAMBAR DI DRAWER */}
       {lightboxImage && (
-        <div
-          onClick={() => setLightboxImage(null)}
-          className="fixed inset-0 z-[60] bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4"
+        <Dialog
+          label={`Pratinjau gambar: ${lightboxImage.title}`}
+          onClose={() => setLightboxImage(null)}
+          zIndex={60}
+          backdropClassName="bg-slate-950/85"
+          panelClassName="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-200"
         >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-200"
-          >
             <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-4">
               <div>
                 <h4 className="text-sm font-bold text-slate-900">
@@ -992,9 +976,10 @@ export function ReviewsQueueClient({
               <button
                 type="button"
                 onClick={() => setLightboxImage(null)}
+                aria-label="Tutup pratinjau gambar"
                 className="rounded-xl border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 cursor-pointer"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
             <div className="bg-slate-900 max-h-[75vh] flex items-center justify-center overflow-auto p-4">
@@ -1005,8 +990,7 @@ export function ReviewsQueueClient({
                 className="max-h-[70vh] w-auto object-contain rounded-lg"
               />
             </div>
-          </div>
-        </div>
+        </Dialog>
       )}
     </>
   )

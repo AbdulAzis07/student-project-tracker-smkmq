@@ -3,8 +3,9 @@
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
-  --brand: #23a455;
-  --brand-hover: #1c8745;
+  /* Kontras terhadap putih: brand 4.56:1 (lolos AA), brand-hover 6.66:1 */
+  --brand: #1c8745;
+  --brand-hover: #166a39;
   --brand-dark: #145e30;
   --brand-light: #eaf8ef;
 }
@@ -24,4 +25,51 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Fokus keyboard terlihat di semua elemen interaktif (WCAG 2.4.7) */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+
+/* Hormati preferensi pengguna yang mengurangi gerakan */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Target sentuh minimal 44px untuk perangkat layar sentuh dan layar sempit
+ * (WCAG 2.5.5 / kriteria audit). Tidak memengaruhi tautan di dalam teks.
+ */
+@media (pointer: coarse), (max-width: 639px) {
+  button:not([role="radio"]):not([role="switch"]),
+  summary,
+  select,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),
+  a[class*="rounded-xl"],
+  a[class*="rounded-lg"] {
+    min-height: 44px;
+  }
+
+  button[aria-label] {
+    min-width: 44px;
+  }
 }

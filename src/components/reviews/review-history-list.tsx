@@ -24,9 +24,9 @@ export function ReviewHistoryList({ reviews }: ReviewHistoryListProps) {
   const decisionMeta = {
     approved: {
       label: 'Disetujui Guru',
-      badgeClass: 'bg-[#eaf8ef] text-[#145e30] border-[#23a455]/30',
+      badgeClass: 'bg-brand-light text-brand-dark border-brand/30',
       icon: CheckCircle2,
-      iconClass: 'text-[#23a455]',
+      iconClass: 'text-brand',
     },
     revision_requested: {
       label: 'Diminta Revisi',
@@ -47,7 +47,7 @@ export function ReviewHistoryList({ reviews }: ReviewHistoryListProps) {
       <div className="flex items-center justify-between pb-3 border-b border-slate-100">
         <div>
           <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <History className="h-5 w-5 text-[#23a455]" />
+            <History className="h-5 w-5 text-brand" />
             Riwayat Keputusan Verifikasi & Review ({reviews.length})
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -76,7 +76,7 @@ export function ReviewHistoryList({ reviews }: ReviewHistoryListProps) {
             return (
               <div
                 key={rev.id}
-                className="rounded-2xl border border-slate-200 bg-white p-4.5 space-y-3 shadow-2xs hover:border-[#23a455]/40 transition-colors"
+                className="rounded-2xl border border-slate-200 bg-white p-4.5 space-y-3 shadow-2xs hover:border-brand/40 transition-colors"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
@@ -92,35 +92,35 @@ export function ReviewHistoryList({ reviews }: ReviewHistoryListProps) {
                         : 'Laporan Progres'}
                     </span>
                   </div>
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-xs text-slate-500">
                     {formattedDate}
                   </span>
                 </div>
 
                 {rev.progress_update && (
-                  <div className="inline-flex items-center gap-1.5 rounded-lg bg-[#eaf8ef]/60 px-2.5 py-1 text-xs font-medium text-[#145e30] border border-[#23a455]/20">
-                    <Bookmark className="h-3 w-3 text-[#23a455]" />
+                  <div className="inline-flex items-center gap-1.5 rounded-lg bg-brand-light/60 px-2.5 py-1 text-xs font-medium text-brand-dark border border-brand/20">
+                    <Bookmark className="h-3 w-3 text-brand" />
                     Pada Laporan: {rev.progress_update.title}
                   </div>
                 )}
 
                 {rev.note && (
                   <div className="rounded-xl bg-slate-50 border border-slate-100 p-3.5 text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed">
-                    <span className="font-bold text-[11px] uppercase tracking-wider text-slate-500 block mb-1">
+                    <span className="font-bold text-xs uppercase tracking-wider text-slate-500 block mb-1">
                       Catatan Guru:
                     </span>
                     {rev.note}
                   </div>
                 )}
 
-                <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-100">
+                <div className="flex items-center justify-between text-xs text-slate-500 pt-1 border-t border-slate-100">
                   <span>
                     Pemeriksa:{' '}
                     <strong className="text-slate-800">
                       {rev.reviewer?.full_name ?? 'Guru Pengelola'}
                     </strong>
                   </span>
-                  <span className="capitalize text-slate-400">
+                  <span className="capitalize text-slate-500">
                     Tipe: {rev.review_type.replace('_', ' ')}
                   </span>
                 </div>

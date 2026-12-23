@@ -12,7 +12,7 @@ export const PKL_REVIEW_STATUS_META: Record<
   },
   approved: {
     label: 'Terverifikasi Guru',
-    badgeClass: 'bg-[#eaf8ef] text-[#145e30] border-[#23a455]/30',
+    badgeClass: 'bg-brand-light text-brand-dark border-brand/30',
   },
   revision_requested: {
     label: 'Perlu Revisi',

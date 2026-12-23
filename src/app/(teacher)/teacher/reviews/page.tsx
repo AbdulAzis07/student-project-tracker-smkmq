@@ -247,7 +247,7 @@ export default async function TeacherReviewsQueuePage({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
-            <ClipboardCheck className="h-6 w-6 text-[#23a455]" />
+            <ClipboardCheck className="h-6 w-6 text-brand" />
             Verifikasi Laporan Progres Siswa
           </h2>
           <p className="mt-1 text-sm text-slate-600">
@@ -256,7 +256,7 @@ export default async function TeacherReviewsQueuePage({
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-xl bg-[#eaf8ef] border border-[#23a455]/20 px-4 py-2 text-xs font-semibold text-[#145e30] shrink-0">
+        <div className="inline-flex items-center gap-2 rounded-xl bg-brand-light border border-brand/20 px-4 py-2 text-xs font-semibold text-brand-dark shrink-0">
           Total Arsip Laporan: {allUpdates.length}
         </div>
       </div>
@@ -265,9 +265,10 @@ export default async function TeacherReviewsQueuePage({
       <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
         <Link
           href={buildReviewsUrl({ ...sharedFilterParams, status: 'pending' })}
-          className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
+          aria-current={activeTab === 'pending' ? 'page' : undefined}
+          className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
             activeTab === 'pending'
-              ? 'bg-amber-600 text-white shadow-xs'
+              ? 'bg-amber-700 text-white shadow-xs'
               : 'bg-white border border-slate-200 text-slate-700 hover:border-amber-500'
           }`}
         >
@@ -278,9 +279,10 @@ export default async function TeacherReviewsQueuePage({
             ...sharedFilterParams,
             status: 'revision_requested',
           })}
-          className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
+          aria-current={activeTab === 'revision_requested' ? 'page' : undefined}
+          className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
             activeTab === 'revision_requested'
-              ? 'bg-orange-600 text-white shadow-xs'
+              ? 'bg-orange-700 text-white shadow-xs'
               : 'bg-white border border-slate-200 text-slate-700 hover:border-orange-500'
           }`}
         >
@@ -288,17 +290,19 @@ export default async function TeacherReviewsQueuePage({
         </Link>
         <Link
           href={buildReviewsUrl({ ...sharedFilterParams, status: 'approved' })}
-          className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
+          aria-current={activeTab === 'approved' ? 'page' : undefined}
+          className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
             activeTab === 'approved'
-              ? 'bg-[#23a455] text-white shadow-xs'
-              : 'bg-white border border-slate-200 text-slate-700 hover:border-[#23a455]'
+              ? 'bg-brand text-white shadow-xs'
+              : 'bg-white border border-slate-200 text-slate-700 hover:border-brand'
           }`}
         >
           Disetujui ({counts.approved})
         </Link>
         <Link
           href={buildReviewsUrl({ ...sharedFilterParams, status: 'all' })}
-          className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
+          aria-current={activeTab === 'all' ? 'page' : undefined}
+          className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
             activeTab === 'all'
               ? 'bg-slate-800 text-white shadow-xs'
               : 'bg-white border border-slate-200 text-slate-700 hover:border-slate-500'
@@ -318,20 +322,22 @@ export default async function TeacherReviewsQueuePage({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="lg:col-span-2 relative">
-            <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search aria-hidden="true" className="h-4 w-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               name="q"
+              aria-label="Cari laporan progres"
               defaultValue={q}
               placeholder="Cari nama siswa, nama project, atau judul laporan..."
-              className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+              className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 py-2 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
             />
           </div>
 
           <select
             name="class_name"
+            aria-label="Filter kelas"
             defaultValue={classFilter}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           >
             <option value="">Semua Kelas</option>
             {CLASS_SUGGESTIONS.map((cls) => (
@@ -343,8 +349,9 @@ export default async function TeacherReviewsQueuePage({
 
           <select
             name="major"
+            aria-label="Filter jurusan"
             defaultValue={majorFilter}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           >
             <option value="">Semua Jurusan</option>
             {MAJOR_SUGGESTIONS.map((mjr) => (
@@ -363,15 +370,15 @@ export default async function TeacherReviewsQueuePage({
               name="date_from"
               defaultValue={dateFrom}
               aria-label="Dari tanggal"
-              className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+              className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
             />
-            <span className="text-slate-400">s/d</span>
+            <span className="text-slate-500">s/d</span>
             <input
               type="date"
               name="date_to"
               defaultValue={dateTo}
               aria-label="Sampai tanggal"
-              className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+              className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
             />
           </div>
 
@@ -387,7 +394,7 @@ export default async function TeacherReviewsQueuePage({
             )}
             <button
               type="submit"
-              className="rounded-xl bg-[#23a455] px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#1c8745] transition-colors cursor-pointer"
+              className="rounded-xl bg-brand px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-brand-hover transition-colors cursor-pointer"
             >
               Terapkan Filter
             </button>
@@ -425,13 +432,13 @@ export default async function TeacherReviewsQueuePage({
                   status: activeTab,
                   page: currentPage - 1,
                 })}
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-semibold text-slate-700 hover:border-[#23a455] hover:text-[#23a455] transition-colors"
+                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-semibold text-slate-700 hover:border-brand hover:text-brand transition-colors"
               >
                 <ChevronLeft className="h-4 w-4" />
                 Sebelumnya
               </Link>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded-xl border border-slate-100 bg-slate-50 px-3 py-1.5 font-semibold text-slate-400 cursor-not-allowed">
+              <span className="inline-flex items-center gap-1 rounded-xl border border-slate-100 bg-slate-50 px-3 py-1.5 font-semibold text-slate-500 cursor-not-allowed">
                 <ChevronLeft className="h-4 w-4" />
                 Sebelumnya
               </span>
@@ -444,13 +451,13 @@ export default async function TeacherReviewsQueuePage({
                   status: activeTab,
                   page: currentPage + 1,
                 })}
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-semibold text-slate-700 hover:border-[#23a455] hover:text-[#23a455] transition-colors"
+                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-semibold text-slate-700 hover:border-brand hover:text-brand transition-colors"
               >
                 Berikutnya
                 <ChevronRight className="h-4 w-4" />
               </Link>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded-xl border border-slate-100 bg-slate-50 px-3 py-1.5 font-semibold text-slate-400 cursor-not-allowed">
+              <span className="inline-flex items-center gap-1 rounded-xl border border-slate-100 bg-slate-50 px-3 py-1.5 font-semibold text-slate-500 cursor-not-allowed">
                 Berikutnya
                 <ChevronRight className="h-4 w-4" />
               </span>

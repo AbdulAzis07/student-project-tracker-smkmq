@@ -68,7 +68,7 @@ export function DeleteStudentButton({
                 type="button"
                 disabled={isPending}
                 onClick={() => setConfirmOpen(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 cursor-pointer"
+                className="rounded-lg p-1 text-slate-500 hover:bg-slate-100 cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>

@@ -29,7 +29,7 @@ export function PklProfileCard({ profile }: PklProfileCardProps) {
     <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 sm:p-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start gap-3">
-          <div className="h-10 w-10 rounded-xl bg-[#eaf8ef] text-[#23a455] flex items-center justify-center shrink-0">
+          <div className="h-10 w-10 rounded-xl bg-brand-light text-brand flex items-center justify-center shrink-0">
             <Building2 className="h-5 w-5" />
           </div>
           <div>
@@ -66,28 +66,28 @@ export function PklProfileCard({ profile }: PklProfileCardProps) {
       {!isEditing && profile ? (
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-slate-100 text-xs">
           <div>
-            <p className="text-slate-400 font-medium">Nama Perusahaan / DUDI</p>
+            <p className="text-slate-500 font-medium">Nama Perusahaan / DUDI</p>
             <p className="mt-0.5 font-semibold text-slate-800">{profile.company_name}</p>
           </div>
           <div>
-            <p className="text-slate-400 font-medium">Divisi / Bagian</p>
+            <p className="text-slate-500 font-medium">Divisi / Bagian</p>
             <p className="mt-0.5 font-semibold text-slate-800">
               {profile.division || '-'}
             </p>
           </div>
           <div className="flex items-start gap-1.5">
-            <UserCheck className="h-3.5 w-3.5 text-slate-400 mt-0.5 shrink-0" />
+            <UserCheck className="h-3.5 w-3.5 text-slate-500 mt-0.5 shrink-0" />
             <div>
-              <p className="text-slate-400 font-medium">Pembimbing Lapangan</p>
+              <p className="text-slate-500 font-medium">Pembimbing Lapangan</p>
               <p className="mt-0.5 font-semibold text-slate-800">
                 {profile.field_supervisor || '-'}
               </p>
             </div>
           </div>
           <div className="flex items-start gap-1.5">
-            <CalendarDays className="h-3.5 w-3.5 text-slate-400 mt-0.5 shrink-0" />
+            <CalendarDays className="h-3.5 w-3.5 text-slate-500 mt-0.5 shrink-0" />
             <div>
-              <p className="text-slate-400 font-medium">Periode PKL</p>
+              <p className="text-slate-500 font-medium">Periode PKL</p>
               <p className="mt-0.5 font-semibold text-slate-800">
                 {profile.start_date || profile.end_date
                   ? `${profile.start_date ? formatDateWIB(profile.start_date) : '?'} – ${profile.end_date ? formatDateWIB(profile.end_date) : '?'}`
@@ -97,7 +97,7 @@ export function PklProfileCard({ profile }: PklProfileCardProps) {
           </div>
           {profile.company_address && (
             <div className="sm:col-span-2 lg:col-span-4 flex items-start gap-1.5 pt-1">
-              <MapPin className="h-3.5 w-3.5 text-slate-400 mt-0.5 shrink-0" />
+              <MapPin className="h-3.5 w-3.5 text-slate-500 mt-0.5 shrink-0" />
               <p className="text-slate-600">{profile.company_address}</p>
             </div>
           )}
@@ -110,7 +110,7 @@ export function PklProfileCard({ profile }: PklProfileCardProps) {
             </div>
           )}
           {state.success && (
-            <div className="rounded-xl bg-[#eaf8ef] border border-[#23a455]/30 px-3.5 py-2.5 text-xs text-[#145e30]">
+            <div className="rounded-xl bg-brand-light border border-brand/30 px-3.5 py-2.5 text-xs text-brand-dark">
               {state.success}
             </div>
           )}
@@ -126,7 +126,7 @@ export function PklProfileCard({ profile }: PklProfileCardProps) {
                 required
                 defaultValue={profile?.company_name ?? ''}
                 placeholder="Contoh: PT Teknologi Nusantara"
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[#23a455] focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
               />
             </div>
 
@@ -139,7 +139,7 @@ export function PklProfileCard({ profile }: PklProfileCardProps) {
                 name="division"
                 defaultValue={profile?.division ?? ''}
                 placeholder="Contoh: IT Support / Web Developer"
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[#23a455] focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
               />
             </div>
 
@@ -152,7 +152,7 @@ export function PklProfileCard({ profile }: PklProfileCardProps) {
                 name="field_supervisor"
                 defaultValue={profile?.field_supervisor ?? ''}
                 placeholder="Nama pembimbing di tempat PKL"
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[#23a455] focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
               />
             </div>
 
@@ -165,7 +165,7 @@ export function PklProfileCard({ profile }: PklProfileCardProps) {
                   type="date"
                   name="start_date"
                   defaultValue={profile?.start_date ?? ''}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[#23a455] focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                 />
               </div>
               <div>
@@ -176,7 +176,7 @@ export function PklProfileCard({ profile }: PklProfileCardProps) {
                   type="date"
                   name="end_date"
                   defaultValue={profile?.end_date ?? ''}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[#23a455] focus:outline-none"
+                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                 />
               </div>
             </div>
@@ -190,7 +190,7 @@ export function PklProfileCard({ profile }: PklProfileCardProps) {
                 name="company_address"
                 defaultValue={profile?.company_address ?? ''}
                 placeholder="Alamat lengkap instansi/perusahaan"
-                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[#23a455] focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
               />
             </div>
           </div>
@@ -199,7 +199,7 @@ export function PklProfileCard({ profile }: PklProfileCardProps) {
             <button
               type="submit"
               disabled={isPending}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#23a455] px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#1c8745] disabled:opacity-60 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-brand-hover disabled:opacity-60 transition-colors cursor-pointer"
             >
               {isPending ? 'Menyimpan...' : 'Simpan Info Tempat PKL'}
             </button>

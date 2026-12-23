@@ -15,13 +15,13 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center px-4">
-        <div className="mx-auto h-14 w-14 rounded-2xl bg-[#23a455] flex items-center justify-center shadow-lg shadow-[#23a455]/25">
+        <div className="mx-auto h-14 w-14 rounded-2xl bg-brand flex items-center justify-center shadow-lg shadow-brand/25">
           <GraduationCap className="h-8 w-8 text-white" />
         </div>
         <h1 className="mt-5 text-2xl font-bold tracking-tight text-slate-900">
           Student Project Tracker
         </h1>
-        <p className="mt-1.5 text-sm font-semibold text-[#23a455]">
+        <p className="mt-1.5 text-sm font-semibold text-brand">
           SMK Madinatul Quran · Sistem Internal Sekolah
         </p>
         <p className="mt-2 text-xs text-slate-500">
@@ -50,7 +50,7 @@ export default function LoginPage() {
               </label>
               <div className="mt-1.5 relative">
                 <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-                  <Mail className="h-4 w-4 text-slate-400" />
+                  <Mail className="h-4 w-4 text-slate-500" />
                 </div>
                 <input
                   id="email"
@@ -59,7 +59,7 @@ export default function LoginPage() {
                   autoComplete="email"
                   required
                   placeholder="nama@smkmadinatulquran.sch.id"
-                  className="block w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20 text-sm"
+                  className="block w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 text-sm"
                 />
               </div>
             </div>
@@ -73,7 +73,7 @@ export default function LoginPage() {
               </label>
               <div className="mt-1.5 relative">
                 <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-                  <Lock className="h-4 w-4 text-slate-400" />
+                  <Lock className="h-4 w-4 text-slate-500" />
                 </div>
                 <input
                   id="password"
@@ -82,7 +82,7 @@ export default function LoginPage() {
                   autoComplete="current-password"
                   required
                   placeholder="••••••••"
-                  className="block w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20 text-sm"
+                  className="block w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 text-sm"
                 />
               </div>
             </div>
@@ -90,14 +90,14 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isPending}
-              className="w-full flex justify-center items-center py-2.5 px-4 rounded-xl shadow-sm text-sm font-semibold text-white bg-[#23a455] hover:bg-[#1c8745] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#23a455] disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="w-full flex justify-center items-center py-2.5 px-4 rounded-xl shadow-sm text-sm font-semibold text-white bg-brand hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               {isPending ? 'Memverifikasi akun...' : 'Masuk ke Sistem'}
             </button>
           </form>
 
           <div className="mt-6 pt-6 border-t border-slate-100 flex items-center gap-2.5 text-xs text-slate-500">
-            <ShieldCheck className="h-4 w-4 text-[#23a455] shrink-0" />
+            <ShieldCheck className="h-4 w-4 text-brand shrink-0" />
             <span>
               Pendaftaran publik dinonaktifkan. Hubungi Guru Pengelola jika Anda belum memiliki akun siswa.
             </span>

@@ -35,22 +35,22 @@ export default async function StudentPklDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Banner PKL */}
-      <div className="rounded-2xl bg-[#23a455] text-white p-6 sm:p-7 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-2xl bg-brand text-white p-6 sm:p-7 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white">
+          <span className="inline-flex items-center rounded-full bg-black/15 px-3 py-1 text-xs font-semibold text-white">
             Logbook PKL Kelas XII · {profile.class_name}
           </span>
           <h2 className="mt-2.5 text-xl sm:text-2xl font-bold">
             Dashboard Pelaporan PKL
           </h2>
-          <p className="mt-1 text-sm text-white/90 max-w-2xl">
+          <p className="mt-1 text-sm text-white max-w-2xl">
             Catat jam kerja harian, unggah foto dokumentasi kegiatan, dan export laporan PKL berformat Word (.docx) dengan mudah.
           </p>
         </div>
 
         <Link
           href="/dashboard/pkl/new"
-          className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-[#23a455] shadow-xs hover:bg-slate-50 transition-colors shrink-0 self-start sm:self-auto"
+          className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-brand shadow-xs hover:bg-slate-50 transition-colors shrink-0 self-start sm:self-auto"
         >
           <PlusCircle className="h-4 w-4" />
           Isi Logbook Hari Ini
@@ -62,10 +62,10 @@ export default async function StudentPklDashboardPage() {
         <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">Total Hari Logbook</span>
-            <CalendarCheck2 className="h-4 w-4 text-[#23a455]" />
+            <CalendarCheck2 className="h-4 w-4 text-brand" />
           </div>
           <p className="mt-2 text-2xl font-bold text-slate-900">{logbooks.length}</p>
-          <p className="mt-0.5 text-[11px] text-slate-400">Catatan kegiatan harian</p>
+          <p className="mt-0.5 text-[11px] text-slate-500">Catatan kegiatan harian</p>
         </div>
 
         <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
@@ -76,7 +76,7 @@ export default async function StudentPklDashboardPage() {
           <p className="mt-2 text-2xl font-bold text-slate-900">
             {formatDurationCompact(totalMinutes)}
           </p>
-          <p className="mt-0.5 text-[11px] text-slate-400">
+          <p className="mt-0.5 text-[11px] text-slate-500">
             {formatDurationMinutes(totalMinutes)}
           </p>
         </div>
@@ -84,10 +84,10 @@ export default async function StudentPklDashboardPage() {
         <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">Terverifikasi Guru</span>
-            <CheckCircle2 className="h-4 w-4 text-[#23a455]" />
+            <CheckCircle2 className="h-4 w-4 text-brand" />
           </div>
           <p className="mt-2 text-2xl font-bold text-slate-900">{approvedCount}</p>
-          <p className="mt-0.5 text-[11px] text-slate-400">Siap masuk laporan resmi</p>
+          <p className="mt-0.5 text-[11px] text-slate-500">Siap masuk laporan resmi</p>
         </div>
 
         <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
@@ -100,7 +100,7 @@ export default async function StudentPklDashboardPage() {
           <p className="mt-2 text-2xl font-bold text-slate-900">
             {pendingOrRevisionCount}
           </p>
-          <p className="mt-0.5 text-[11px] text-slate-400">
+          <p className="mt-0.5 text-[11px] text-slate-500">
             {revisionCount > 0
               ? `${revisionCount} perlu revisi segera`
               : 'Menunggu pemeriksaan guru'}

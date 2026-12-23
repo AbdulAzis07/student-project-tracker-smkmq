@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 import {
   Users,
   UserPlus,
@@ -11,6 +12,10 @@ import {
 import { requireRole } from '@/lib/auth/session'
 import { createAdminClient } from '@/lib/supabase/server'
 import { CLASS_SUGGESTIONS, MAJOR_SUGGESTIONS } from '@/lib/constants/project'
+import {
+  DEFAULT_PAGE_SIZE,
+  Pagination,
+} from '@/components/ui/pagination'
 import { DeleteStudentButton } from '@/components/students/delete-student-button'
 import type { Profile } from '@/types/database.types'
 
@@ -19,6 +24,7 @@ interface StudentsPageProps {
     q?: string
     class_name?: string
     major?: string
+    page?: string
   }>
 }
 
@@ -30,6 +36,20 @@ export default async function TeacherStudentsPage({
   const q = (filters.q ?? '').trim()
   const classFilter = (filters.class_name ?? '').trim()
   const majorFilter = (filters.major ?? '').trim()
+  const requestedPage = Math.max(
+    1,
+    Number.parseInt(filters.page ?? '1', 10) || 1
+  )
+
+  const buildPageHref = (pg: number) => {
+    const params = new URLSearchParams()
+    if (q) params.set('q', q)
+    if (classFilter) params.set('class_name', classFilter)
+    if (majorFilter) params.set('major', majorFilter)
+    if (pg > 1) params.set('page', String(pg))
+    const qs = params.toString()
+    return qs ? `/teacher/students?${qs}` : '/teacher/students'
+  }
 
   const adminSupabase = createAdminClient()
 
@@ -39,9 +59,13 @@ export default async function TeacherStudentsPage({
   // Query profil siswa dengan filter database
   let query = adminSupabase
     .from('profiles')
-    .select('*')
+    .select('*', { count: 'exact' })
     .eq('role', 'student')
     .order('full_name', { ascending: true })
+    .range(
+      (requestedPage - 1) * DEFAULT_PAGE_SIZE,
+      requestedPage * DEFAULT_PAGE_SIZE - 1
+    )
 
   if (q) {
     query = query.ilike('full_name', `%${q}%`)
@@ -53,7 +77,11 @@ export default async function TeacherStudentsPage({
     query = query.eq('major', majorFilter)
   }
 
-  const [{ data: students }, { data: authUsersData }, { data: memberships }] =
+  const [
+    { data: students, count: totalStudents, error: studentsError },
+    { data: authUsersData },
+    { data: memberships },
+  ] =
     await Promise.all([
       query.returns<Profile[]>(),
       adminSupabase.auth.admin.listUsers({ perPage: 1000 }),
@@ -73,14 +101,24 @@ export default async function TeacherStudentsPage({
     projectCountMap.set(m.user_id, (projectCountMap.get(m.user_id) ?? 0) + 1)
   })
 
+  // Halaman di luar rentang (range melewati data) → kembali ke halaman pertama
+  if (requestedPage > 1 && (studentsError || (students ?? []).length === 0)) {
+    redirect(buildPageHref(1))
+  }
+
   const studentList = students ?? []
+  const total = totalStudents ?? studentList.length
+  const totalPages = Math.max(1, Math.ceil(total / DEFAULT_PAGE_SIZE))
+  // Halaman di luar rentang (mis. setelah hapus siswa): arahkan ke halaman terakhir
+  if (requestedPage > totalPages) redirect(buildPageHref(totalPages))
+  const currentPage = requestedPage
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
-            <Users className="h-6 w-6 text-[#23a455]" />
+            <Users className="h-6 w-6 text-brand" />
             Manajemen Akun Siswa
           </h2>
           <p className="mt-1 text-sm text-slate-600">
@@ -90,7 +128,7 @@ export default async function TeacherStudentsPage({
 
         <Link
           href="/teacher/students/new"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#23a455] px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#1c8745] transition-colors"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-brand-hover transition-colors"
         >
           <UserPlus className="h-4 w-4" />
           Tambah Akun Siswa
@@ -103,21 +141,23 @@ export default async function TeacherStudentsPage({
         className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs grid grid-cols-1 sm:grid-cols-4 gap-3"
       >
         <div className="sm:col-span-2 relative">
-          <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search aria-hidden="true" className="h-4 w-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             name="q"
+            aria-label="Cari nama siswa"
             defaultValue={q}
             placeholder="Cari nama lengkap siswa..."
-            className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+            className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           />
         </div>
 
         <div>
           <select
             name="class_name"
+            aria-label="Filter kelas"
             defaultValue={classFilter}
-            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           >
             <option value="">Semua Kelas</option>
             {uniqueClasses.map((cls) => (
@@ -131,8 +171,9 @@ export default async function TeacherStudentsPage({
         <div className="flex items-center gap-2">
           <select
             name="major"
+            aria-label="Filter jurusan"
             defaultValue={majorFilter}
-            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           >
             <option value="">Semua Jurusan</option>
             {uniqueMajors.map((mjr) => (
@@ -143,7 +184,7 @@ export default async function TeacherStudentsPage({
           </select>
           <button
             type="submit"
-            className="rounded-xl bg-[#23a455] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1c8745] transition-colors shrink-0 cursor-pointer"
+            className="rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-hover transition-colors shrink-0 cursor-pointer"
           >
             Filter
           </button>
@@ -164,8 +205,8 @@ export default async function TeacherStudentsPage({
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
         {studentList.length === 0 ? (
           <div className="p-12 text-center">
-            <div className="mx-auto h-12 w-12 rounded-2xl bg-[#eaf8ef] flex items-center justify-center mb-3">
-              <GraduationCap className="h-6 w-6 text-[#23a455]" />
+            <div className="mx-auto h-12 w-12 rounded-2xl bg-brand-light flex items-center justify-center mb-3">
+              <GraduationCap className="h-6 w-6 text-brand" />
             </div>
             <h3 className="text-base font-bold text-slate-900">
               Belum ada data siswa yang cocok
@@ -175,30 +216,71 @@ export default async function TeacherStudentsPage({
             </p>
             <Link
               href="/teacher/students/new"
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#23a455] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#1c8745] transition-colors"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-xs font-semibold text-white hover:bg-brand-hover transition-colors"
             >
               <UserPlus className="h-4 w-4" />
               Buat Akun Siswa Pertama
             </Link>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <>
+          {/* Tampilan kartu untuk layar kecil (<640px) */}
+          <ul className="divide-y divide-slate-100 sm:hidden">
+            {studentList.map((student) => {
+              const email = emailMap.get(student.id) ?? '-'
+              const count = projectCountMap.get(student.id) ?? 0
+              return (
+                <li key={student.id} className="space-y-2.5 p-4">
+                  <div>
+                    <p className="font-semibold text-slate-900">
+                      {student.full_name}
+                    </p>
+                    <p className="mt-0.5 break-all font-mono text-xs text-slate-600">
+                      {email}
+                    </p>
+                  </div>
+                  <p className="text-sm text-slate-700">
+                    {student.class_name || '-'} · {student.major || '-'} ·{' '}
+                    <span className="font-semibold text-brand-dark">
+                      {count} Project
+                    </span>
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <Link
+                      href={`/teacher/students/${student.id}`}
+                      className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand"
+                    >
+                      Detail & Edit
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                    <DeleteStudentButton
+                      studentId={student.id}
+                      studentName={student.full_name}
+                      compact
+                    />
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+
+          <div className="hidden overflow-x-auto sm:block">
             <table className="min-w-full divide-y divide-slate-200 text-sm">
               <thead className="bg-slate-50/80">
                 <tr>
-                  <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <th scope="col" className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Nama Siswa & Email
                   </th>
-                  <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <th scope="col" className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Kelas
                   </th>
-                  <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <th scope="col" className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Jurusan
                   </th>
-                  <th className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <th scope="col" className="px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Project Diikuti
                   </th>
-                  <th className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <th scope="col" className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Aksi
                   </th>
                 </tr>
@@ -229,8 +311,8 @@ export default async function TeacherStudentsPage({
                         {student.major || '-'}
                       </td>
                       <td className="px-5 py-4 whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf8ef] px-2.5 py-1 text-xs font-semibold text-[#145e30]">
-                          <FolderKanban className="h-3.5 w-3.5 text-[#23a455]" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-light px-2.5 py-1 text-xs font-semibold text-brand-dark">
+                          <FolderKanban className="h-3.5 w-3.5 text-brand" />
                           {count} Project
                         </span>
                       </td>
@@ -238,7 +320,7 @@ export default async function TeacherStudentsPage({
                         <div className="inline-flex items-center justify-end gap-2">
                           <Link
                             href={`/teacher/students/${student.id}`}
-                            className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#23a455] hover:text-[#23a455] transition-colors"
+                            className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand transition-colors"
                           >
                             Detail & Edit
                             <ChevronRight className="h-3.5 w-3.5" />
@@ -256,6 +338,15 @@ export default async function TeacherStudentsPage({
               </tbody>
             </table>
           </div>
+
+          <Pagination
+            page={currentPage}
+            totalPages={totalPages}
+            totalItems={total}
+            buildHref={buildPageHref}
+            itemLabel="siswa"
+          />
+          </>
         )}
       </div>
     </div>

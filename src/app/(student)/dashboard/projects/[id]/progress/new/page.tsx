@@ -53,13 +53,13 @@ export default async function NewProgressPage({
       <div>
         <Link
           href={`/dashboard/projects/${project.id}`}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#23a455] hover:underline mb-2"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline mb-2"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Kembali ke Detail Project
         </Link>
         <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
-          <PlusCircle className="h-6 w-6 text-[#23a455]" />
+          <PlusCircle className="h-6 w-6 text-brand" />
           Tambah Laporan Progres Project
         </h2>
         <p className="mt-1 text-sm text-slate-600">

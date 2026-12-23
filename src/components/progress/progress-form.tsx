@@ -269,14 +269,14 @@ export function ProgressForm({
       )}
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="rounded-xl bg-[#eaf8ef]/70 border border-[#23a455]/25 p-4 flex items-center justify-between gap-2">
+        <div className="rounded-xl bg-brand-light/70 border border-brand/25 p-4 flex items-center justify-between gap-2">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#145e30] block">
+            <span className="text-xs font-semibold uppercase tracking-wider text-brand-dark block">
               Project Aktif
             </span>
             <p className="text-sm font-bold text-slate-900">{projectName}</p>
           </div>
-          <span className="rounded-full bg-[#23a455] px-3 py-1 text-xs font-semibold text-white">
+          <span className="rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">
             Max 1 MB / Gambar
           </span>
         </div>
@@ -297,7 +297,7 @@ export function ProgressForm({
             required
             defaultValue={initialProgress?.title ?? ''}
             placeholder="Contoh: Pembuatan Halaman Login & Integrasi Database"
-            className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+            className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           />
         </div>
 
@@ -319,7 +319,7 @@ export function ProgressForm({
                 ? 'in_progress'
                 : currentWorkStatus)
             }
-            className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+            className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           >
             <option value="in_progress">Sedang Dikerjakan</option>
             <option value="completed">Selesai Dikerjakan</option>
@@ -342,7 +342,7 @@ export function ProgressForm({
               className={`text-xs font-mono ${
                 descriptionLen > MAX_PROGRESS_DESCRIPTION_LENGTH * 0.9
                   ? 'text-orange-600 font-bold'
-                  : 'text-slate-400'
+                  : 'text-slate-500'
               }`}
             >
               {descriptionLen.toLocaleString('id-ID')} /{' '}
@@ -358,7 +358,7 @@ export function ProgressForm({
             defaultValue={initialProgress?.description ?? ''}
             onChange={(e) => setDescriptionLen(e.target.value.length)}
             placeholder="Jelaskan fitur apa saja yang sudah dikerjakan, kendala yang dihadapi, atau hasil pengujian..."
-            className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+            className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           />
         </div>
 
@@ -381,7 +381,7 @@ export function ProgressForm({
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={totalImageCount >= MAX_IMAGES_PER_PROGRESS}
-              className="inline-flex items-center gap-2 rounded-xl border border-[#23a455] bg-[#eaf8ef] px-4 py-2 text-xs font-bold text-[#145e30] hover:bg-[#23a455] hover:text-white disabled:opacity-50 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl border border-brand bg-brand-light px-4 py-2 text-xs font-bold text-brand-dark hover:bg-brand hover:text-white disabled:opacity-50 transition-colors cursor-pointer"
             >
               <ImagePlus className="h-4 w-4" />
               Tambah Gambar ({totalImageCount}/{MAX_IMAGES_PER_PROGRESS})
@@ -399,9 +399,9 @@ export function ProgressForm({
           {totalImageCount === 0 ? (
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 hover:border-[#23a455] hover:bg-[#eaf8ef]/30 p-8 text-center cursor-pointer transition-colors"
+              className="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 hover:border-brand hover:bg-brand-light/30 p-8 text-center cursor-pointer transition-colors"
             >
-              <ImagePlus className="h-8 w-8 text-[#23a455] mx-auto mb-2" />
+              <ImagePlus className="h-8 w-8 text-brand mx-auto mb-2" />
               <p className="text-sm font-semibold text-slate-800">
                 Klik untuk memilih satu atau beberapa foto / screenshot bukti progres
               </p>
@@ -415,7 +415,7 @@ export function ProgressForm({
               {keptEvidence.map((ev, idx) => (
                 <div
                   key={ev.id}
-                  className="rounded-2xl border border-[#23a455]/30 bg-[#eaf8ef]/25 p-3.5 space-y-3"
+                  className="rounded-2xl border border-brand/30 bg-brand-light/25 p-3.5 space-y-3"
                 >
                   <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-slate-200 border border-slate-200">
                     {ev.signedUrl ? (
@@ -447,8 +447,8 @@ export function ProgressForm({
                     <span className="text-xs font-semibold text-slate-700">
                       Gambar Tersimpan ({ev.mimeType.replace('image/', '').toUpperCase()})
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#eaf8ef] px-2.5 py-0.5 text-[11px] font-bold text-[#145e30] shrink-0">
-                      <CheckCircle2 className="h-3 w-3 text-[#23a455]" />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-brand-light px-2.5 py-0.5 text-[11px] font-bold text-brand-dark shrink-0">
+                      <CheckCircle2 className="h-3 w-3 text-brand" />
                       Sudah Diunggah
                     </span>
                   </div>
@@ -461,7 +461,7 @@ export function ProgressForm({
                         handleKeptCaptionChange(ev.id, e.target.value)
                       }
                       placeholder="Caption gambar (opsional, misal: Tampilan halaman utama)..."
-                      className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+                      className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                     />
                   </div>
                 </div>
@@ -510,8 +510,8 @@ export function ProgressForm({
                           Melebihi 1 MB / Invalid
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#eaf8ef] px-2.5 py-0.5 text-[11px] font-bold text-[#145e30] shrink-0">
-                          <CheckCircle2 className="h-3 w-3 text-[#23a455]" />
+                        <span className="inline-flex items-center gap-1 rounded-full bg-brand-light px-2.5 py-0.5 text-[11px] font-bold text-brand-dark shrink-0">
+                          <CheckCircle2 className="h-3 w-3 text-brand" />
                           Siap Unggah (&le; 1 MB)
                         </span>
                       )}
@@ -527,7 +527,7 @@ export function ProgressForm({
                             type="button"
                             disabled={item.isCompressing}
                             onClick={() => handleCompressItem(item.id)}
-                            className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#23a455] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#1c8745] disabled:opacity-60 transition-colors cursor-pointer"
+                            className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-white hover:bg-brand-hover disabled:opacity-60 transition-colors cursor-pointer"
                           >
                             <Sparkles className="h-3.5 w-3.5" />
                             {item.isCompressing
@@ -546,7 +546,7 @@ export function ProgressForm({
                           handleCaptionChange(item.id, e.target.value)
                         }
                         placeholder="Caption gambar (opsional, misal: Tampilan halaman utama)..."
-                        className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+                        className="block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                       />
                     </div>
                   </div>
@@ -568,7 +568,7 @@ export function ProgressForm({
           <button
             type="submit"
             disabled={isPending || totalImageCount === 0 || hasInvalidFiles}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#23a455] px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#1c8745] disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-brand-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             {mode === 'edit' ? (
               <>

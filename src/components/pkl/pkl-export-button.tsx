@@ -67,7 +67,7 @@ export function PklExportButton({
         disabled={isDownloading}
         className={
           className ??
-          'inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-[#23a455] hover:text-[#23a455] disabled:opacity-60 transition-colors cursor-pointer'
+          'inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-brand hover:text-brand disabled:opacity-60 transition-colors cursor-pointer'
         }
       >
         <FileDown className="h-4 w-4" />

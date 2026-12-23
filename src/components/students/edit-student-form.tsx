@@ -33,16 +33,16 @@ export function EditStudentForm({ student, email }: EditStudentFormProps) {
       </p>
 
       {state.error && (
-        <div className="mt-4 rounded-xl bg-red-50 border border-red-200 p-3.5 flex items-start gap-2.5">
+        <div role="alert" className="mt-4 rounded-xl bg-red-50 border border-red-200 p-3.5 flex items-start gap-2.5">
           <AlertCircle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
           <p className="text-xs text-red-700">{state.error}</p>
         </div>
       )}
 
       {state.success && (
-        <div className="mt-4 rounded-xl bg-[#eaf8ef] border border-[#23a455]/30 p-3.5 flex items-start gap-2.5">
-          <CheckCircle2 className="h-4 w-4 text-[#23a455] shrink-0 mt-0.5" />
-          <p className="text-xs font-medium text-[#145e30]">{state.success}</p>
+        <div role="status" className="mt-4 rounded-xl bg-brand-light border border-brand/30 p-3.5 flex items-start gap-2.5">
+          <CheckCircle2 className="h-4 w-4 text-brand shrink-0 mt-0.5" />
+          <p className="text-xs font-medium text-brand-dark">{state.success}</p>
         </div>
       )}
 
@@ -74,7 +74,7 @@ export function EditStudentForm({ student, email }: EditStudentFormProps) {
             type="text"
             required
             defaultValue={student.full_name}
-            className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+            className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           />
         </div>
 
@@ -91,7 +91,7 @@ export function EditStudentForm({ student, email }: EditStudentFormProps) {
               name="class_name"
               required
               defaultValue={student.class_name ?? 'X'}
-              className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+              className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
             >
               {CLASS_SUGGESTIONS.map((cls) => (
                 <option key={cls} value={cls}>
@@ -113,7 +113,7 @@ export function EditStudentForm({ student, email }: EditStudentFormProps) {
               name="major"
               required
               defaultValue={student.major ?? 'RPL/PPLG'}
-              className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+              className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
             >
               {MAJOR_SUGGESTIONS.map((mjr) => (
                 <option key={mjr} value={mjr}>
@@ -129,7 +129,7 @@ export function EditStudentForm({ student, email }: EditStudentFormProps) {
             htmlFor="new_password"
             className="flex items-center gap-1.5 text-sm font-semibold text-slate-700"
           >
-            <KeyRound className="h-4 w-4 text-[#23a455]" />
+            <KeyRound className="h-4 w-4 text-brand" />
             Reset Password Siswa (Opsional)
           </label>
           <input
@@ -137,7 +137,7 @@ export function EditStudentForm({ student, email }: EditStudentFormProps) {
             name="new_password"
             type="text"
             placeholder="Kosongkan jika tidak ingin mengubah password"
-            className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20 font-mono"
+            className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 font-mono"
           />
         </div>
 
@@ -145,7 +145,7 @@ export function EditStudentForm({ student, email }: EditStudentFormProps) {
           <button
             type="submit"
             disabled={isPending}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#23a455] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1c8745] disabled:opacity-60 transition-colors cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover disabled:opacity-60 transition-colors cursor-pointer"
           >
             <Save className="h-4 w-4" />
             {isPending ? 'Menyimpan...' : 'Simpan Perubahan'}

@@ -180,7 +180,7 @@ export default async function TeacherProjectDetailPage({
         <div>
           <Link
             href={backLinkMeta.href}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#23a455] hover:underline mb-2"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline mb-2"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {backLinkMeta.label}
@@ -215,7 +215,7 @@ export default async function TeacherProjectDetailPage({
               href={sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#23a455] bg-[#eaf8ef] px-4 py-2 text-xs font-bold text-[#145e30] hover:bg-[#23a455] hover:text-white transition-colors shadow-xs"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-brand bg-brand-light px-4 py-2 text-xs font-bold text-brand-dark hover:bg-brand hover:text-white transition-colors shadow-xs"
             >
               <ExternalLink className="h-4 w-4" />
               Link Petunjuk / Sumber Lomba
@@ -226,7 +226,7 @@ export default async function TeacherProjectDetailPage({
               href={project.result_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#23a455] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1c8745] transition-colors shadow-xs"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover transition-colors shadow-xs"
             >
               <ExternalLink className="h-4 w-4" />
               Buka Link Hasil Project
@@ -240,7 +240,7 @@ export default async function TeacherProjectDetailPage({
         <div className="lg:col-span-7 xl:col-span-8 space-y-6">
           <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-4">
             <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <FolderKanban className="h-5 w-5 text-[#23a455]" />
+              <FolderKanban className="h-5 w-5 text-brand" />
               Deskripsi Pengajuan Project
             </h3>
             <p className="text-sm text-slate-700 whitespace-pre-line leading-relaxed">
@@ -255,17 +255,17 @@ export default async function TeacherProjectDetailPage({
                     href={sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group rounded-xl border border-[#23a455]/30 bg-[#eaf8ef]/60 p-3.5 hover:bg-[#eaf8ef] hover:border-[#23a455] transition-all flex items-start justify-between gap-2"
+                    className="group rounded-xl border border-brand/30 bg-brand-light/60 p-3.5 hover:bg-brand-light hover:border-brand transition-all flex items-start justify-between gap-2"
                   >
                     <div className="min-w-0">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#145e30] block">
+                      <span className="text-xs font-bold uppercase tracking-wider text-brand-dark block">
                         Link Petunjuk / Sumber Lomba
                       </span>
-                      <p className="mt-1 text-xs font-medium text-slate-800 truncate group-hover:text-[#145e30] group-hover:underline">
+                      <p className="mt-1 text-xs font-medium text-slate-800 truncate group-hover:text-brand-dark group-hover:underline">
                         {sourceUrl}
                       </p>
                     </div>
-                    <ExternalLink className="h-4 w-4 text-[#23a455] shrink-0 mt-0.5" />
+                    <ExternalLink className="h-4 w-4 text-brand shrink-0 mt-0.5" />
                   </a>
                 )}
 
@@ -274,17 +274,17 @@ export default async function TeacherProjectDetailPage({
                     href={project.result_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 hover:bg-slate-100 hover:border-[#23a455] transition-all flex items-start justify-between gap-2"
+                    className="group rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 hover:bg-slate-100 hover:border-brand transition-all flex items-start justify-between gap-2"
                   >
                     <div className="min-w-0">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 block">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-600 block">
                         Link Hasil / Repository / Demo
                       </span>
-                      <p className="mt-1 text-xs font-medium text-slate-800 truncate group-hover:text-[#23a455] group-hover:underline">
+                      <p className="mt-1 text-xs font-medium text-slate-800 truncate group-hover:text-brand group-hover:underline">
                         {project.result_url}
                       </p>
                     </div>
-                    <ExternalLink className="h-4 w-4 text-slate-500 group-hover:text-[#23a455] shrink-0 mt-0.5" />
+                    <ExternalLink className="h-4 w-4 text-slate-500 group-hover:text-brand shrink-0 mt-0.5" />
                   </a>
                 )}
               </div>
@@ -307,7 +307,7 @@ export default async function TeacherProjectDetailPage({
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
                 <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <Clock className="h-5 w-5 text-[#23a455]" />
+                  <Clock className="h-5 w-5 text-brand" />
                   Timeline Laporan Progres ({timelineItems.length})
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -351,9 +351,9 @@ export default async function TeacherProjectDetailPage({
           <div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs space-y-3.5">
             <div className="flex items-center gap-2 pb-2.5 border-b border-slate-100">
               {project.is_group ? (
-                <Users className="h-4 w-4 text-[#23a455]" />
+                <Users className="h-4 w-4 text-brand" />
               ) : (
-                <User className="h-4 w-4 text-[#23a455]" />
+                <User className="h-4 w-4 text-brand" />
               )}
               <h3 className="text-sm font-bold text-slate-900">
                 {project.is_group ? 'Ketua & Anggota Tim' : 'Pembuat Project'}
@@ -371,18 +371,18 @@ export default async function TeacherProjectDetailPage({
                     <div className="min-w-0">
                       <Link
                         href={`/teacher/students/${m.user_id}`}
-                        className="text-xs font-bold text-slate-900 hover:text-[#23a455] truncate block"
+                        className="text-xs font-bold text-slate-900 hover:text-brand truncate block"
                       >
                         {m.profile?.full_name ?? 'Siswa'}
                       </Link>
-                      <p className="text-[11px] text-slate-500 mt-0.5">
+                      <p className="text-xs text-slate-500 mt-0.5">
                         {m.profile?.class_name || '-'} · {m.profile?.major || '-'}
                       </p>
                     </div>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold shrink-0 ${
+                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold shrink-0 ${
                         m.member_role === 'leader'
-                          ? 'bg-[#23a455] text-white shadow-2xs'
+                          ? 'bg-brand text-white shadow-2xs'
                           : `border ${invMeta.badgeClass}`
                       }`}
                     >

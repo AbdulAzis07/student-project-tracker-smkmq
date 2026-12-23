@@ -127,7 +127,7 @@ export function ProjectForm({
               id="project_type"
               name="project_type"
               defaultValue={existingProject?.project_type ?? 'school'}
-              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
             >
               <option value="school">
                 Project Sekolah (Kegiatan / Tugas Sekolah)
@@ -150,7 +150,7 @@ export function ProjectForm({
               name="platform_select"
               value={selectedPlatform}
               onChange={(e) => setSelectedPlatform(e.target.value)}
-              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
             >
               {PLATFORM_OPTIONS.map((plt) => (
                 <option key={plt} value={plt}>
@@ -178,7 +178,7 @@ export function ProjectForm({
               value={customPlatform}
               onChange={(e) => setCustomPlatform(e.target.value)}
               placeholder="Contoh: Game Unity, Bot Telegram, Desain UI/UX Figma"
-              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
             />
           </div>
         )}
@@ -198,7 +198,7 @@ export function ProjectForm({
             required
             defaultValue={existingProject?.name ?? ''}
             placeholder="Contoh: Sistem Absensi QR Code Asrama SMK MQ"
-            className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+            className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           />
         </div>
 
@@ -218,7 +218,7 @@ export function ProjectForm({
             required
             defaultValue={existingProject?.description ?? ''}
             placeholder="Jelaskan masalah yang ingin diselesaikan, fitur utama, dan target pengguna project ini..."
-            className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+            className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           />
         </div>
 
@@ -239,7 +239,7 @@ export function ProjectForm({
               required
               defaultValue={initialSourceUrl}
               placeholder="https://puspresnas.kemdikbud.go.id/... atau link juknis/info lomba"
-              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
             />
             <p className="mt-1 text-xs text-slate-500">
               Wajib diisi agar Guru / Validator mengetahui lomba apa yang diikuti dan sumber/panduan kegiatannya dari mana.
@@ -261,7 +261,7 @@ export function ProjectForm({
               required
               defaultValue={existingProject?.result_url ?? ''}
               placeholder="https://github.com/... atau https://..."
-              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
             />
             <p className="mt-1 text-xs text-slate-500">
               Wajib diisi dengan link repository GitHub, Figma, Google Drive, atau demo project.
@@ -283,7 +283,7 @@ export function ProjectForm({
             type="text"
             defaultValue={initialCleanNotes}
             placeholder="Catatan nama penyelenggara lomba, mata pelajaran, guru pembimbing, dsb."
-            className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+            className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
           />
         </div>
 
@@ -291,10 +291,10 @@ export function ProjectForm({
         {mode === 'edit' &&
           existingProject &&
           existingProject.approval_status === 'approved' && (
-            <div className="rounded-xl bg-[#eaf8ef]/60 border border-[#23a455]/25 p-4">
+            <div className="rounded-xl bg-brand-light/60 border border-brand/25 p-4">
               <label
                 htmlFor="status"
-                className="block text-sm font-semibold text-[#145e30]"
+                className="block text-sm font-semibold text-brand-dark"
               >
                 Status Pengerjaan Project Saat Ini
               </label>
@@ -302,7 +302,7 @@ export function ProjectForm({
                 id="status"
                 name="status"
                 defaultValue={existingProject.status}
-                className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+                className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
               >
                 <option value="planned">
                   Direncanakan (Belum mulai dikerjakan)
@@ -325,7 +325,7 @@ export function ProjectForm({
                   type="checkbox"
                   name="reset_member_confirmations"
                   value="true"
-                  className="mt-1 accent-[#23a455]"
+                  className="mt-1 accent-brand"
                 />
                 <div className="text-xs sm:text-sm">
                   <span className="font-bold text-amber-900 block">
@@ -354,7 +354,7 @@ export function ProjectForm({
                 <label
                   className={`flex items-start gap-3 rounded-xl border p-4 cursor-pointer transition-colors ${
                     workMode === 'individual'
-                      ? 'border-[#23a455] bg-[#eaf8ef]/60 ring-1 ring-[#23a455]'
+                      ? 'border-brand bg-brand-light/60 ring-1 ring-brand'
                       : 'border-slate-200 bg-white hover:bg-slate-50'
                   }`}
                 >
@@ -364,11 +364,11 @@ export function ProjectForm({
                     value="individual"
                     checked={workMode === 'individual'}
                     onChange={() => setWorkMode('individual')}
-                    className="mt-1 accent-[#23a455]"
+                    className="mt-1 accent-brand"
                   />
                   <div>
                     <span className="flex items-center gap-1.5 text-sm font-bold text-slate-900">
-                      <User className="h-4 w-4 text-[#23a455]" />
+                      <User className="h-4 w-4 text-brand" />
                       Project Individu
                     </span>
                     <span className="mt-0.5 block text-xs text-slate-600">
@@ -380,7 +380,7 @@ export function ProjectForm({
                 <label
                   className={`flex items-start gap-3 rounded-xl border p-4 cursor-pointer transition-colors ${
                     workMode === 'group'
-                      ? 'border-[#23a455] bg-[#eaf8ef]/60 ring-1 ring-[#23a455]'
+                      ? 'border-brand bg-brand-light/60 ring-1 ring-brand'
                       : 'border-slate-200 bg-white hover:bg-slate-50'
                   }`}
                 >
@@ -390,11 +390,11 @@ export function ProjectForm({
                     value="group"
                     checked={workMode === 'group'}
                     onChange={() => setWorkMode('group')}
-                    className="mt-1 accent-[#23a455]"
+                    className="mt-1 accent-brand"
                   />
                   <div>
                     <span className="flex items-center gap-1.5 text-sm font-bold text-slate-900">
-                      <Users className="h-4 w-4 text-[#23a455]" />
+                      <Users className="h-4 w-4 text-brand" />
                       Project Kelompok
                     </span>
                     <span className="mt-0.5 block text-xs text-slate-600">
@@ -418,7 +418,7 @@ export function ProjectForm({
                       Cari dan pilih siswa yang menjadi anggota kelompok Anda. Setiap anggota wajib menyetujui undangan melalui akunnya masing-masing.
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#23a455] px-3 py-1 text-xs font-semibold text-white">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">
                     <UserCheck className="h-3.5 w-3.5" />
                     {selectedMemberIds.length} Anggota Dipilih
                   </span>
@@ -435,16 +435,16 @@ export function ProjectForm({
                     {selectedStudents.map((stu) => (
                       <span
                         key={stu.id}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-[#23a455]/40 px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-2xs"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-brand/40 px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-2xs"
                       >
                         <span>{stu.full_name}</span>
-                        <span className="text-slate-400">
+                        <span className="text-slate-500">
                           ({stu.class_name || '-'})
                         </span>
                         <button
                           type="button"
                           onClick={() => toggleMember(stu.id)}
-                          className="ml-1 text-slate-400 hover:text-red-600 cursor-pointer"
+                          className="ml-1 text-slate-500 hover:text-red-600 cursor-pointer"
                         >
                           <X className="h-3.5 w-3.5" />
                         </button>
@@ -455,13 +455,13 @@ export function ProjectForm({
 
                 {/* Kotak Pencarian Siswa */}
                 <div className="relative">
-                  <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Search className="h-4 w-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={memberSearch}
                     onChange={(e) => setMemberSearch(e.target.value)}
                     placeholder="Cari nama siswa, kelas, atau jurusan..."
-                    className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20"
+                    className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                   />
                 </div>
 
@@ -481,7 +481,7 @@ export function ProjectForm({
                           onClick={() => toggleMember(stu.id)}
                           className={`w-full px-4 py-2.5 flex items-center justify-between text-left text-xs sm:text-sm transition-colors cursor-pointer ${
                             isSelected
-                              ? 'bg-[#eaf8ef]/80 text-[#145e30]'
+                              ? 'bg-brand-light/80 text-brand-dark'
                               : 'hover:bg-slate-50 text-slate-800'
                           }`}
                         >
@@ -497,7 +497,7 @@ export function ProjectForm({
                           <div
                             className={`h-5 w-5 rounded-md flex items-center justify-center border ${
                               isSelected
-                                ? 'bg-[#23a455] border-[#23a455] text-white'
+                                ? 'bg-brand border-brand text-white'
                                 : 'border-slate-300 bg-white'
                             }`}
                           >
@@ -525,7 +525,7 @@ export function ProjectForm({
           <button
             type="submit"
             disabled={isPending}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#23a455] px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#1c8745] disabled:opacity-60 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-brand-hover disabled:opacity-60 transition-colors cursor-pointer"
           >
             {mode === 'create' ? (
               <>

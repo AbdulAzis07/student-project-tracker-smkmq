@@ -97,7 +97,7 @@ export default async function TeacherApprovalsQueuePage({
     <div className="space-y-6">
       <div>
         <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
-          <CheckCircle2 className="h-6 w-6 text-[#23a455]" />
+          <CheckCircle2 className="h-6 w-6 text-brand" />
           Antrean Persetujuan Pengajuan Project
         </h2>
         <p className="mt-1 text-sm text-slate-600">
@@ -111,7 +111,7 @@ export default async function TeacherApprovalsQueuePage({
           href="/teacher/approvals?tab=ready"
           className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-colors ${
             activeTab === 'ready'
-              ? 'bg-[#23a455] text-white shadow-xs'
+              ? 'bg-brand text-white shadow-xs'
               : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
           }`}
         >
@@ -120,8 +120,8 @@ export default async function TeacherApprovalsQueuePage({
           <span
             className={`rounded-full px-2 py-0.5 text-xs font-bold ${
               activeTab === 'ready'
-                ? 'bg-white text-[#23a455]'
-                : 'bg-[#eaf8ef] text-[#145e30]'
+                ? 'bg-white text-brand'
+                : 'bg-brand-light text-brand-dark'
             }`}
           >
             {readyForTeacher.length}
@@ -132,7 +132,7 @@ export default async function TeacherApprovalsQueuePage({
           href="/teacher/approvals?tab=members"
           className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-colors ${
             activeTab === 'members'
-              ? 'bg-[#23a455] text-white shadow-xs'
+              ? 'bg-brand text-white shadow-xs'
               : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
           }`}
         >
@@ -141,7 +141,7 @@ export default async function TeacherApprovalsQueuePage({
           <span
             className={`rounded-full px-2 py-0.5 text-xs font-bold ${
               activeTab === 'members'
-                ? 'bg-white text-[#23a455]'
+                ? 'bg-white text-brand'
                 : 'bg-amber-100 text-amber-800'
             }`}
           >
@@ -153,7 +153,7 @@ export default async function TeacherApprovalsQueuePage({
           href="/teacher/approvals?tab=revision"
           className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-colors ${
             activeTab === 'revision'
-              ? 'bg-[#23a455] text-white shadow-xs'
+              ? 'bg-brand text-white shadow-xs'
               : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
           }`}
         >
@@ -162,7 +162,7 @@ export default async function TeacherApprovalsQueuePage({
           <span
             className={`rounded-full px-2 py-0.5 text-xs font-bold ${
               activeTab === 'revision'
-                ? 'bg-white text-[#23a455]'
+                ? 'bg-white text-brand'
                 : 'bg-orange-100 text-orange-800'
             }`}
           >
@@ -211,13 +211,13 @@ export default async function TeacherApprovalsQueuePage({
                       <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
                         {proj.is_group ? (
                           <>
-                            <Users className="h-3.5 w-3.5 text-[#23a455]" />
+                            <Users className="h-3.5 w-3.5 text-brand" />
                             Kelompok ({acceptedCount}/{projectMembers.length}{' '}
                             Anggota Setuju)
                           </>
                         ) : (
                           <>
-                            <User className="h-3.5 w-3.5 text-[#23a455]" />
+                            <User className="h-3.5 w-3.5 text-brand" />
                             Individu
                           </>
                         )}
@@ -231,7 +231,7 @@ export default async function TeacherApprovalsQueuePage({
                     <div>
                       <Link
                         href={`/teacher/projects/${proj.id}?from=approvals`}
-                        className="text-base font-bold text-slate-900 hover:text-[#23a455]"
+                        className="text-base font-bold text-slate-900 hover:text-brand"
                       >
                         {proj.name}
                       </Link>
@@ -255,7 +255,7 @@ export default async function TeacherApprovalsQueuePage({
                             href={sourceUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded-lg bg-[#eaf8ef] border border-[#23a455]/30 px-2.5 py-1 text-[11px] font-bold text-[#145e30] hover:bg-[#23a455] hover:text-white transition-colors"
+                            className="inline-flex items-center gap-1 rounded-lg bg-brand-light border border-brand/30 px-2.5 py-1 text-xs font-bold text-brand-dark hover:bg-brand hover:text-white transition-colors"
                           >
                             <ExternalLink className="h-3 w-3" />
                             Link Petunjuk / Sumber Lomba
@@ -266,7 +266,7 @@ export default async function TeacherApprovalsQueuePage({
                             href={proj.result_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded-lg bg-slate-100 border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:border-[#23a455] hover:text-[#23a455] transition-colors"
+                            className="inline-flex items-center gap-1 rounded-lg bg-slate-100 border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand transition-colors"
                           >
                             <ExternalLink className="h-3 w-3" />
                             Link Hasil / Demo
@@ -278,7 +278,7 @@ export default async function TeacherApprovalsQueuePage({
                     {/* Tampilkan daftar anggota singkat jika project kelompok */}
                     {proj.is_group && projectMembers.length > 0 && (
                       <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                        <span className="text-[11px] font-semibold text-slate-500">
+                        <span className="text-xs font-semibold text-slate-500">
                           Anggota:
                         </span>
                         {projectMembers.map((m) => {
@@ -288,7 +288,7 @@ export default async function TeacherApprovalsQueuePage({
                           return (
                             <span
                               key={m.user_id}
-                              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium ${invMeta.badgeClass}`}
+                              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium ${invMeta.badgeClass}`}
                             >
                               {mProf?.full_name ?? 'Siswa'} ({invMeta.label})
                             </span>
@@ -301,7 +301,7 @@ export default async function TeacherApprovalsQueuePage({
                   <div className="flex items-center gap-2 shrink-0">
                     <Link
                       href={`/teacher/projects/${proj.id}?from=approvals`}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#23a455] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#1c8745] transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2.5 text-xs font-semibold text-white hover:bg-brand-hover transition-colors"
                     >
                       Periksa & Beri Keputusan
                       <ChevronRight className="h-4 w-4" />

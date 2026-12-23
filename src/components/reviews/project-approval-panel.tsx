@@ -59,14 +59,14 @@ export function ProjectApprovalPanel({
       {/* Header Panel */}
       <div className="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-[#eaf8ef] flex items-center justify-center shrink-0">
-            <ShieldCheck className="h-5 w-5 text-[#23a455]" />
+          <div className="h-10 w-10 rounded-xl bg-brand-light flex items-center justify-center shrink-0">
+            <ShieldCheck className="h-5 w-5 text-brand" />
           </div>
           <div>
             <h3 className="text-sm font-bold text-slate-900 leading-snug">
               Status Pengajuan Project
             </h3>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-xs text-slate-500">
               {approvalStatus === 'approved'
                 ? 'Project sudah aktif dan disetujui'
                 : 'Keputusan Persetujuan Pengajuan'}
@@ -78,7 +78,7 @@ export function ProjectApprovalPanel({
           <button
             type="button"
             onClick={() => setIsExpanded((prev) => !prev)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:border-[#23a455] hover:text-[#23a455] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:border-brand hover:text-brand transition-colors cursor-pointer"
           >
             {isExpanded ? (
               <>
@@ -97,8 +97,8 @@ export function ProjectApprovalPanel({
 
       {/* Ringkasan saat sudah disetujui dan form dilipat */}
       {approvalStatus === 'approved' && !isExpanded && (
-        <div className="rounded-xl bg-[#eaf8ef]/80 border border-[#23a455]/30 p-3.5 flex items-start gap-2.5 text-xs text-[#145e30]">
-          <CheckCircle2 className="h-4 w-4 text-[#23a455] shrink-0 mt-0.5" />
+        <div className="rounded-xl bg-brand-light/80 border border-brand/30 p-3.5 flex items-start gap-2.5 text-xs text-brand-dark">
+          <CheckCircle2 className="h-4 w-4 text-brand shrink-0 mt-0.5" />
           <p className="leading-relaxed">
             Pengajuan project ini telah <strong>Disetujui (Aktif)</strong>. Untuk memverifikasi laporan siswa, gunakan panel verifikasi pada masing-masing laporan di <strong>Timeline Laporan Progres</strong>.
           </p>
@@ -110,7 +110,7 @@ export function ProjectApprovalPanel({
         <div
           className={`rounded-xl border p-3 text-xs space-y-1 ${
             allGroupMembersAccepted
-              ? 'bg-[#eaf8ef]/70 border-[#23a455]/30 text-[#145e30]'
+              ? 'bg-brand-light/70 border-brand/30 text-brand-dark'
               : 'bg-amber-50 border-amber-200 text-amber-900'
           }`}
         >
@@ -124,13 +124,13 @@ export function ProjectApprovalPanel({
             </span>
           </div>
           {!allGroupMembersAccepted ? (
-            <p className="text-[11px] leading-relaxed">
+            <p className="text-xs leading-relaxed">
               {declinedInvitedMembers > 0
                 ? `${declinedInvitedMembers} anggota menolak. Guru dapat meminta revisi.`
                 : 'Menunggu semua anggota menerima undangan sebelum bisa disetujui.'}
             </p>
           ) : (
-            <p className="text-[11px]">
+            <p className="text-xs">
               Semua anggota telah setuju. Siap diputuskan oleh Guru.
             </p>
           )}
@@ -138,16 +138,16 @@ export function ProjectApprovalPanel({
       )}
 
       {state.error && (
-        <div className="rounded-xl bg-red-50 border border-red-200 p-3 flex items-start gap-2">
+        <div role="alert" className="rounded-xl bg-red-50 border border-red-200 p-3 flex items-start gap-2">
           <AlertCircle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
           <p className="text-xs text-red-700 leading-relaxed">{state.error}</p>
         </div>
       )}
 
       {state.success && (
-        <div className="rounded-xl bg-[#eaf8ef] border border-[#23a455]/30 p-3 flex items-start gap-2">
-          <CheckCircle2 className="h-4 w-4 text-[#23a455] shrink-0 mt-0.5" />
-          <p className="text-xs font-semibold text-[#145e30]">
+        <div role="status" className="rounded-xl bg-brand-light border border-brand/30 p-3 flex items-start gap-2">
+          <CheckCircle2 className="h-4 w-4 text-brand shrink-0 mt-0.5" />
+          <p className="text-xs font-semibold text-brand-dark">
             {state.success}
           </p>
         </div>
@@ -158,7 +158,7 @@ export function ProjectApprovalPanel({
           <input type="hidden" name="project_id" value={projectId} />
 
           <div>
-            <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+            <span className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
               Pilih Keputusan Pengajuan Project
             </span>
 
@@ -166,9 +166,9 @@ export function ProjectApprovalPanel({
               <label
                 className={`flex items-center gap-2.5 rounded-xl border p-2.5 text-xs font-semibold transition-all ${
                   !canApprove
-                    ? 'border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed opacity-60'
+                    ? 'border-slate-200 bg-slate-50 text-slate-500 cursor-not-allowed opacity-60'
                     : decision === 'approved'
-                      ? 'border-[#23a455] bg-[#eaf8ef] text-[#145e30] ring-1 ring-[#23a455] shadow-xs cursor-pointer'
+                      ? 'border-brand bg-brand-light text-brand-dark ring-1 ring-brand shadow-xs cursor-pointer'
                       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer'
                 }`}
               >
@@ -179,9 +179,9 @@ export function ProjectApprovalPanel({
                   disabled={!canApprove}
                   checked={decision === 'approved' && canApprove}
                   onChange={() => setDecision('approved')}
-                  className="accent-[#23a455] h-4 w-4"
+                  className="accent-brand h-4 w-4"
                 />
-                <CheckCircle2 className="h-4 w-4 text-[#23a455] shrink-0" />
+                <CheckCircle2 className="h-4 w-4 text-brand shrink-0" />
                 <div className="flex flex-col">
                   <span className="leading-tight">
                     {approvalStatus === 'approved'
@@ -189,7 +189,7 @@ export function ProjectApprovalPanel({
                       : 'Setujui Project'}
                   </span>
                   {!canApprove && (
-                    <span className="text-[10px] text-slate-400 font-normal">
+                    <span className="text-xs text-slate-500 font-normal">
                       Menunggu persetujuan semua anggota
                     </span>
                   )}
@@ -259,7 +259,7 @@ export function ProjectApprovalPanel({
                   ? 'Catatan tambahan untuk siswa (opsional)...'
                   : 'Jelaskan bagian yang perlu diperbaiki atau alasan penolakan...'
               }
-              className="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#23a455] focus:outline-none focus:ring-2 focus:ring-[#23a455]/20 leading-relaxed"
+              className="w-full rounded-xl border border-slate-300 bg-white p-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 leading-relaxed"
             />
           </div>
 
@@ -273,7 +273,7 @@ export function ProjectApprovalPanel({
                 ? 'bg-orange-600 hover:bg-orange-700'
                 : decision === 'rejected'
                   ? 'bg-red-600 hover:bg-red-700'
-                  : 'bg-[#23a455] hover:bg-[#1c8745]'
+                  : 'bg-brand hover:bg-brand-hover'
             }`}
           >
             {isPending

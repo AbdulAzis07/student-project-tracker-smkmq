@@ -16,7 +16,7 @@ export default async function StudentProfilePage() {
     <div className="max-w-4xl mx-auto space-y-6">
       <div>
         <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
-          <UserCircle2 className="h-6 w-6 text-[#23a455]" />
+          <UserCircle2 className="h-6 w-6 text-brand" />
           Profil Akun Siswa
         </h2>
         <p className="mt-1 text-sm text-slate-600">
@@ -27,15 +27,15 @@ export default async function StudentProfilePage() {
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
         <div className="lg:col-span-3 bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-5">
           <div className="flex items-center gap-4 pb-5 border-b border-slate-100">
-            <div className="h-14 w-14 rounded-2xl bg-[#23a455] flex items-center justify-center text-white text-xl font-bold shadow-sm">
+            <div className="h-14 w-14 rounded-2xl bg-brand flex items-center justify-center text-white text-xl font-bold shadow-sm">
               {profile.full_name.charAt(0).toUpperCase()}
             </div>
             <div>
               <h3 className="text-lg font-bold text-slate-900">
                 {profile.full_name}
               </h3>
-              <span className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-[#eaf8ef] border border-[#23a455]/30 px-2.5 py-0.5 text-xs font-semibold text-[#145e30]">
-                <GraduationCap className="h-3.5 w-3.5 text-[#23a455]" />
+              <span className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-brand-light border border-brand/30 px-2.5 py-0.5 text-xs font-semibold text-brand-dark">
+                <GraduationCap className="h-3.5 w-3.5 text-brand" />
                 Siswa Aktif (`student`)
               </span>
             </div>
@@ -44,7 +44,7 @@ export default async function StudentProfilePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
             <div className="rounded-xl bg-slate-50 p-3.5 border border-slate-100">
               <span className="text-xs text-slate-500 flex items-center gap-1.5">
-                <Mail className="h-3.5 w-3.5 text-[#23a455]" />
+                <Mail className="h-3.5 w-3.5 text-brand" />
                 Email Login
               </span>
               <p className="mt-1 font-mono font-semibold text-slate-900 break-all">
@@ -54,7 +54,7 @@ export default async function StudentProfilePage() {
 
             <div className="rounded-xl bg-slate-50 p-3.5 border border-slate-100">
               <span className="text-xs text-slate-500 flex items-center gap-1.5">
-                <BookOpen className="h-3.5 w-3.5 text-[#23a455]" />
+                <BookOpen className="h-3.5 w-3.5 text-brand" />
                 Kelas
               </span>
               <p className="mt-1 font-semibold text-slate-900">
@@ -64,7 +64,7 @@ export default async function StudentProfilePage() {
 
             <div className="rounded-xl bg-slate-50 p-3.5 border border-slate-100 sm:col-span-2">
               <span className="text-xs text-slate-500 flex items-center gap-1.5">
-                <Building2 className="h-3.5 w-3.5 text-[#23a455]" />
+                <Building2 className="h-3.5 w-3.5 text-brand" />
                 Jurusan
               </span>
               <p className="mt-1 font-semibold text-slate-900">
@@ -73,10 +73,10 @@ export default async function StudentProfilePage() {
             </div>
           </div>
 
-          <div className="rounded-xl bg-[#eaf8ef]/70 border border-[#23a455]/20 p-4 flex items-start gap-3 text-xs text-slate-700">
-            <ShieldCheck className="h-4 w-4 text-[#23a455] shrink-0 mt-0.5" />
+          <div className="rounded-xl bg-brand-light/70 border border-brand/20 p-4 flex items-start gap-3 text-xs text-slate-700">
+            <ShieldCheck className="h-4 w-4 text-brand shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold text-[#145e30]">
+              <p className="font-semibold text-brand-dark">
                 Data Identitas Dikelola Sekolah
               </p>
               <p className="mt-0.5 leading-relaxed">
